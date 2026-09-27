@@ -15,6 +15,12 @@ export { AvatarRing, type AvatarRingProps } from './AvatarRing';
 export { EventBlock, formatTime, type EventBlockProps } from './EventBlock';
 export { StatRow, type StatRowProps } from './StatRow';
 export { TimeCard, type TimeCardProps } from './TimeCard';
+export { HeatmapGrid, type HeatmapGridProps } from './HeatmapGrid';
+export { NoteCard, relativeTime, type NoteCardProps } from './NoteCard';
+export { QuizOption, stateForOutcome, type QuizOptionProps, type OptionState } from './QuizOption';
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
+export { EmptyState, type EmptyStateProps } from './EmptyState';
+export { LoadingState, type LoadingStateProps } from './LoadingState';
 
 // Providers
 export { ThemeProvider, useTheme, type ThemeContextValue, type ThemeMode, type GlassIntensity, type AccentVariant } from './providers/ThemeProvider';

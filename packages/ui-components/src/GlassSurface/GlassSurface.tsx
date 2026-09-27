@@ -14,6 +14,8 @@ export interface GlassSurfaceProps {
   children?: React.ReactNode;
   /** Press handler - adds press animation */
   onPress?: () => void;
+  /** Long-press handler, e.g. to open a context menu */
+  onLongPress?: () => void;
   /** Accessibility label */
   accessibilityLabel?: string;
   /** Accessibility state (selected/disabled/busy) */
@@ -49,6 +51,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
       style,
       children,
       onPress,
+      onLongPress,
       accessibilityLabel,
       accessibilityState,
       testID,
@@ -142,6 +145,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
     return (
       <Pressable
         onPress={onPress}
+        onLongPress={onLongPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onFocus={handleFocus}
