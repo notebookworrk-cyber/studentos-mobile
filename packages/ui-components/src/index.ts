@@ -8,7 +8,8 @@ export { GlassSurface, type GlassSurfaceProps } from './GlassSurface';
 // Primitive Components
 export { GlassCard, type GlassCardProps } from './GlassCard';
 export { GlassButton, type GlassButtonProps, type ButtonVariant, type ButtonSize } from './GlassButton';
-export { GlassTabBar, type GlassTabBarProps, type TabConfig } from './GlassTabBar';export { GlassChip, type GlassChipProps } from './GlassChip';
+export { GlassTabBar, type GlassTabBarProps, type TabConfig } from './GlassTabBar';
+export { GlassChip, type GlassChipProps } from './GlassChip';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { SubjectBadge, type SubjectBadgeProps, type BadgeSize } from './SubjectBadge';
 export { AvatarRing, type AvatarRingProps } from './AvatarRing';
@@ -21,6 +22,12 @@ export { QuizOption, stateForOutcome, type QuizOptionProps, type OptionState } f
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { LoadingState, type LoadingStateProps } from './LoadingState';
+
+// Overlays
+export { BottomSheet, type BottomSheetProps } from './BottomSheet';
+export { ConfirmationModal, type ConfirmationModalProps } from './ConfirmationModal';
+export { Toast, type ToastProps, type ToastVariant } from './Toast';
+export { FocusTimer, formatCountdown, type FocusTimerProps } from './FocusTimer';
 
 // Providers
 export { ThemeProvider, useTheme, type ThemeContextValue, type ThemeMode, type GlassIntensity, type AccentVariant } from './providers/ThemeProvider';
