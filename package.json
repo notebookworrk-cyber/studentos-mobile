@@ -9,7 +9,7 @@
     "build:packages": "pnpm --filter @studentos/design-tokens --filter @studentos/ui-components --filter @studentos/shared-types run build",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm --filter @studentos/design-tokens run test",
+    "test": "pnpm -r --no-bail run test",
     "dev:mobile": "pnpm --filter @studentos/mobile run dev",
     "clean": "pnpm -r run clean"
   },
