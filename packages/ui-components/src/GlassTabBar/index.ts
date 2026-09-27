@@ -1,0 +1,1 @@
+export { GlassTabBar, type GlassTabBarProps, type TabConfig } from './GlassTabBar';

@@ -1,0 +1,31 @@
+{
+  "name": "studentos-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "StudentOS Mobile — React Native/Expo app with Liquid Glass design system",
+  "scripts": {
+    "install:all": "pnpm install --recursive",
+    "build": "pnpm -r run build",
+    "build:packages": "pnpm --filter @studentos/design-tokens --filter @studentos/ui-components --filter @studentos/shared-types run build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm --filter @studentos/design-tokens run test",
+    "dev:mobile": "pnpm --filter @studentos/mobile run dev",
+    "clean": "pnpm -r run clean"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "dependency-cruiser": "^16.0.0",
+    "eslint": "^9.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.4.0",
+    "@types/react": "^18.3.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

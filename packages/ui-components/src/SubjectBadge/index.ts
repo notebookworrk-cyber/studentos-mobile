@@ -1,0 +1,1 @@
+export { SubjectBadge, type SubjectBadgeProps, type BadgeSize } from './SubjectBadge';

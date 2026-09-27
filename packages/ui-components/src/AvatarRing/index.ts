@@ -1,0 +1,1 @@
+export { AvatarRing, type AvatarRingProps } from './AvatarRing';

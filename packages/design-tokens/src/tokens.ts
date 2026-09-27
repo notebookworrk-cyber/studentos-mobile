@@ -1,0 +1,214 @@
+// @studentos/design-tokens - Single source of truth for StudentOS Liquid Glass design system
+// Extracted pixel-faithfully from UI showcase reference
+
+export const tokens = {
+  // ============================================================================
+  // BACKGROUND
+  // ============================================================================
+  background: {
+    // Deep indigo-to-violet gradient, diagonal, consistent across all screens
+    base: 'linear-gradient(135deg, #1a1f3d 0%, #2d2a5e 50%, #3b3170 100%)',
+    // Same gradient as discrete stops, for expo-linear-gradient (which wants an array).
+    stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as string[],
+    // Subtle ambient glow/noise texture behind glass layers
+    ambientGlow: 'rgba(91, 110, 245, 0.08)',
+  },
+
+  // ============================================================================
+  // GLASS SURFACES
+  // ============================================================================
+  glass: {
+    // Base fill values (8-14% opacity over blur)
+    fill: 'rgba(255, 255, 255, 0.08)',
+    fillElevated: 'rgba(255, 255, 255, 0.12)',
+    fillInteractive: 'rgba(255, 255, 255, 0.14)',
+
+    // Border: 1px hairline, white at ~15-20% opacity
+    border: 'rgba(255, 255, 255, 0.15)',
+    // Slightly brighter on top edge (simulated light source) - 1px inner highlight
+    borderTopHighlight: 'rgba(255, 255, 255, 0.25)',
+
+    // Blur values: backdrop-filter: blur(20-30px)
+    blur: {
+      sm: 12,
+      md: 20,
+      lg: 24,
+      xl: 30,
+    },
+
+    // Glass saturation multiplier (140%)
+    saturation: 1.4,
+
+    // Eight glass tiers with specific properties
+    tiers: {
+      // Background tier - minimal glass, no blur
+      background: { fill: 'rgba(255,255,255,0.04)', blur: 0 },
+
+      // Primary cards - 20-24px radius, 8% fill, 20px blur
+      primary: { fill: 'rgba(255,255,255,0.08)', blur: 20 },
+
+      // Elevated elements - FABs, modals, bottom sheets
+      elevated: { fill: 'rgba(255,255,255,0.12)', blur: 24, shadow: 'elevated' },
+
+      // Floating elements
+      floating: { fill: 'rgba(255,255,255,0.10)', blur: 24, shadow: 'floating' },
+
+      // Interactive surfaces - buttons, chips, inputs
+      interactive: { fill: 'rgba(255,255,255,0.14)', blur: 20 },
+
+      // Selected state - 12% accent tint blended into glass
+      selected: { fill: 'rgba(255,255,255,0.12)', blur: 20, tint: 'accent', tintOpacity: 0.12 },
+
+      // Modal - maximum blur
+      modal: { fill: 'rgba(255,255,255,0.14)', blur: 30, shadow: 'modal' },
+
+      // Navigation bar
+      navigation: { fill: 'rgba(255,255,255,0.10)', blur: 24 },
+    },
+  },
+
+  // ============================================================================
+  // SUBJECT COLORS
+  // ============================================================================
+  // Each subject gets a soft tinted rounded-square badge (~36-40px, ~30% opacity fill)
+  subject: {
+    math: '#3b82f6',        // Blue
+    physics: '#f59e0b',     // Orange/amber
+    chemistry: '#ec4899',   // Pink/red
+    biology: '#22c55e',     // Green
+    english: '#a855f7',     // Purple
+    history: '#14b8a6',     // Teal
+  },
+
+  // ============================================================================
+  // ACCENT COLORS
+  // ============================================================================
+  accent: {
+    // Primary interactive blue-violet gradient
+    // Used on selected nav pill, primary buttons, progress fills, active tab
+    // NOTE: gradient string - only valid behind expo-linear-gradient, never as backgroundColor.
+    primary: 'linear-gradient(135deg, #5b6ef5 0%, #7c6ff0 100%)',
+    // Gradient endpoints, for solid fills/tints where a gradient cannot be used.
+    primaryStart: '#5b6ef5',
+    primaryEnd: '#7c6ff0',
+    // ~12% accent wash for selected surfaces
+    primarySoft: 'rgba(91, 110, 245, 0.12)',
+
+    // Semantic colors - used only in toasts/confirmations
+    success: '#22c55e',   // Green
+    error: '#ef4444',     // Red/coral
+    warning: '#f59e0b',   // Amber
+  },
+
+  // ============================================================================
+  // TEXT COLORS
+  // ============================================================================
+  text: {
+    primary: 'rgba(255, 255, 255, 1)',      // Headings, primary content
+    secondary: 'rgba(255, 255, 255, 0.7)',  // Body/meta text
+    tertiary: 'rgba(255, 255, 255, 0.5)',   // Subtle labels
+    onAccent: '#ffffff',                     // Text on accent gradient
+  },
+
+  // ============================================================================
+  // TYPOGRAPHY
+  // ============================================================================
+  // System font (SF Pro / Inter equivalent)
+  font: {
+    family: 'System',
+    // Greeting/H1: ~28-32px semibold
+    display: { size: 32, weight: '600' as const },
+    // Card titles: ~15-16px semibold
+    title: { size: 16, weight: '600' as const },
+    // Body/meta: ~12-13px regular, reduced opacity (~60-70% white)
+    body: { size: 13, weight: '400' as const, opacity: 0.7 },
+    // Large numerals (clock, mastery %): 44-56px light/regular, tabular figures
+    numeral: { size: 56, weight: '300' as const, tabular: true },
+    // Labels on chips/buttons: ~12px medium
+    label: { size: 12, weight: '500' as const },
+  },
+
+  // ============================================================================
+  // SPACING & RADIUS
+  // ============================================================================
+  // Spacing scale (4px base)
+  space: {
+    1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 7: 28, 8: 32, 9: 40, 10: 48,
+  },
+
+  // Corner radius: 20-24px primary cards, 14-16px nested, full pill (999px) chips/nav/buttons
+  radius: {
+    xs: 8,
+    sm: 12,
+    md: 16,
+    lg: 20,
+    xl: 24,
+    pill: 9999,
+  },
+
+  // ============================================================================
+  // SHADOWS
+  // ============================================================================
+  // Soft, low-opacity dark shadow offset down (y: 8-12px, blur: 24-32px)
+  // Used sparingly — only on elevated/floating elements
+  shadow: {
+    elevated: { y: 10, blur: 28, color: 'rgba(0,0,0,0.15)' },
+    floating: { y: 12, blur: 32, color: 'rgba(0,0,0,0.20)' },
+    modal: { y: 16, blur: 40, color: 'rgba(0,0,0,0.25)' },
+  },
+
+  // ============================================================================
+  // MOTION / ANIMATION
+  // ============================================================================
+  motion: {
+    duration: {
+      instant: 50,
+      fast: 150,
+      normal: 250,
+      slow: 400,
+      deliberate: 600,
+    },
+    easing: {
+      standard: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      decelerate: 'cubic-bezier(0, 0, 0.2, 1)',
+      accelerate: 'cubic-bezier(0.4, 0, 1, 1)',
+    },
+    spring: {
+      snappy: { damping: 15, stiffness: 150 },
+      gentle: { damping: 20, stiffness: 100 },
+    },
+  },
+
+  // ============================================================================
+  // Z-INDEX LAYERS
+  // ============================================================================
+  zIndex: {
+    base: 0,
+    glass: 10,
+    nav: 100,
+    sheet: 200,
+    modal: 300,
+    toast: 400,
+    focusMode: 500,
+  },
+
+  // ============================================================================
+  // BLUR BUDGET
+  // ============================================================================
+  // Cap simultaneous blurred layers per screen (2-3 max) to protect scroll performance
+  blurBudget: {
+    maxConcurrentLayers: 3,
+  },
+} as const;
+
+// Type inference
+export type Tokens = typeof tokens;
+export type GlassTier = keyof typeof tokens.glass.tiers;
+export type SubjectKey = keyof typeof tokens.subject;
+export type AccentKey = keyof typeof tokens.accent;
+export type TextKey = keyof typeof tokens.text;
+export type FontToken = keyof typeof tokens.font;
+export type SpaceToken = keyof typeof tokens.space;
+export type RadiusToken = keyof typeof tokens.radius;
+export type ShadowToken = keyof typeof tokens.shadow;
+export type ZIndexToken = keyof typeof tokens.zIndex;

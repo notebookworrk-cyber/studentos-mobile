@@ -1,0 +1,158 @@
+import React, { forwardRef, useMemo } from 'react';
+import { View, StyleSheet, Platform, Pressable, type StyleProp, type ViewStyle } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing } from 'react-native-reanimated';
+import { tokens, type GlassTier } from '@studentos/design-tokens';
+import { shadowStyle } from '../utils/shadows';
+
+export interface GlassSurfaceProps {
+  /** Glass tier determining blur, opacity, and shadow */
+  tier?: GlassTier;
+  /** Additional style overrides */
+  style?: StyleProp<ViewStyle>;
+  /** Children content */
+  children?: React.ReactNode;
+  /** Press handler - adds press animation */
+  onPress?: () => void;
+  /** Accessibility label */
+  accessibilityLabel?: string;
+  /** Test ID */
+  testID?: string;
+  /** Disable press animation */
+  disablePressAnimation?: boolean;
+  /** Disable focus ring */
+  disableFocusRing?: boolean;
+  /** Selected state - applies accent tint */
+  selected?: boolean;
+  /** Custom tint color for selected state (defaults to accent.primary) */
+  selectedTint?: string;
+  /** Border radius override */
+  borderRadius?: number;
+}
+
+/** Uniform view of a tier: not every tier declares a shadow, so widen the union. */
+type TierConfig = { fill: string; blur: number; shadow?: keyof typeof tokens.shadow };
+
+/**
+ * Token blur is a CSS px radius (12-30); BlurView.intensity is 1-100.
+ * A CSS blur(20px) over the 20-30px design range is visually "strong", which
+ * lands near 60 on the 1-100 scale.
+ */
+const blurPxToIntensity = (px: number): number => Math.min(100, Math.max(1, Math.round(px * 3)));
+
+export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
+  (
+    {
+      tier = 'primary',
+      style,
+      children,
+      onPress,
+      accessibilityLabel,
+      testID,
+      disablePressAnimation = false,
+      disableFocusRing = false,
+      selected = false,
+      selectedTint,
+      borderRadius,
+    },
+    ref
+  ) => {
+    const tierConfig: TierConfig = tokens.glass.tiers[tier];
+    const blur = tierConfig.blur;
+    const pressScale = useSharedValue(1);
+    const focusOpacity = useSharedValue(0);
+
+    const surfaceStyle = useMemo<ViewStyle>(
+      () => ({
+        overflow: 'hidden',
+        borderRadius: borderRadius ?? tokens.radius.xl,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderColor: tokens.glass.border,
+        backgroundColor: selected ? selectedTint ?? tokens.accent.primarySoft : tierConfig.fill,
+        ...shadowStyle(tierConfig.shadow),
+      }),
+      [tier, selected, selectedTint, borderRadius]
+    );
+
+    const animatedStyle = useAnimatedStyle(() => ({
+      transform: [{ scale: pressScale.value }],
+      opacity: 1 - focusOpacity.value * 0.08,
+    }));
+
+    const handlePressIn = () => {
+      if (!disablePressAnimation) pressScale.value = withSpring(0.97, tokens.motion.spring.snappy);
+    };
+
+    const handlePressOut = () => {
+      if (!disablePressAnimation) pressScale.value = withSpring(1, tokens.motion.spring.snappy);
+    };
+
+    const handleFocus = () => {
+      if (!disableFocusRing) {
+        focusOpacity.value = withTiming(1, {
+          duration: tokens.motion.duration.fast,
+          easing: Easing.out(Easing.cubic),
+        });
+      }
+    };
+
+    const handleBlur = () => {
+      if (!disableFocusRing) {
+        focusOpacity.value = withTiming(0, {
+          duration: tokens.motion.duration.normal,
+          easing: Easing.out(Easing.cubic),
+        });
+      }
+    };
+
+    const body = (): React.ReactNode => {
+      const inner = (
+        <View
+          style={{
+            flex: 1,
+            borderTopWidth: StyleSheet.hairlineWidth,
+            borderTopColor: tokens.glass.borderTopHighlight,
+          }}
+        >
+          {children}
+        </View>
+      );
+
+      // BlurView is native-only; web falls back to the translucent fill already on surfaceStyle.
+      if (Platform.OS === 'web' || blur === 0) return inner;
+
+      return (
+        <BlurView intensity={blurPxToIntensity(blur)} tint="light" style={StyleSheet.absoluteFill}>
+          {inner}
+        </BlurView>
+      );
+    };
+
+    if (!onPress) {
+      return (
+        <View ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel}>
+          {body()}
+        </View>
+      );
+    }
+
+    return (
+      <Pressable
+        onPress={onPress}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        testID={testID}
+        style={[surfaceStyle, animatedStyle, style]}
+      >
+        {body()}
+      </Pressable>
+    );
+  }
+);
+
+GlassSurface.displayName = 'GlassSurface';
