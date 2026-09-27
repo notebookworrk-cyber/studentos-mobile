@@ -1,5 +1,5 @@
 import React, { forwardRef, useMemo } from 'react';
-import { View, StyleSheet, Platform, Pressable, type StyleProp, type ViewStyle } from 'react-native';
+import { View, StyleSheet, Platform, Pressable, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing } from 'react-native-reanimated';
 import { tokens, type GlassTier } from '@studentos/design-tokens';
@@ -16,6 +16,8 @@ export interface GlassSurfaceProps {
   onPress?: () => void;
   /** Accessibility label */
   accessibilityLabel?: string;
+  /** Accessibility state (selected/disabled/busy) */
+  accessibilityState?: AccessibilityState;
   /** Test ID */
   testID?: string;
   /** Disable press animation */
@@ -48,6 +50,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
       children,
       onPress,
       accessibilityLabel,
+      accessibilityState,
       testID,
       disablePressAnimation = false,
       disableFocusRing = false,
@@ -130,7 +133,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
 
     if (!onPress) {
       return (
-        <View ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel}>
+        <View ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityState={accessibilityState}>
           {body()}
         </View>
       );
@@ -146,6 +149,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
         accessible
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
+        accessibilityState={accessibilityState}
         testID={testID}
         style={[surfaceStyle, animatedStyle, style]}
       >

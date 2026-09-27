@@ -12,6 +12,9 @@ export { GlassTabBar, type GlassTabBarProps, type TabConfig } from './GlassTabBa
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { SubjectBadge, type SubjectBadgeProps, type BadgeSize } from './SubjectBadge';
 export { AvatarRing, type AvatarRingProps } from './AvatarRing';
+export { EventBlock, formatTime, type EventBlockProps } from './EventBlock';
+export { StatRow, type StatRowProps } from './StatRow';
+export { TimeCard, type TimeCardProps } from './TimeCard';
 
 // Providers
 export { ThemeProvider, useTheme, type ThemeContextValue, type ThemeMode, type GlassIntensity, type AccentVariant } from './providers/ThemeProvider';

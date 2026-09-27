@@ -32,6 +32,9 @@ importers:
       prettier:
         specifier: ^3.3.0
         version: 3.9.9
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
       typescript:
         specifier: ^5.4.0
         version: 5.9.3
@@ -53,6 +56,9 @@ importers:
       '@studentos/design-tokens':
         specifier: workspace:*
         version: link:../design-tokens
+      '@studentos/shared-types':
+        specifier: workspace:*
+        version: link:../shared-types
     devDependencies:
       '@types/react':
         specifier: ^18.3.0
