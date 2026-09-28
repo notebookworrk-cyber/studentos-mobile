@@ -11,6 +11,7 @@ import Animated, {
 import { Pause, Play, RotateCcw } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { GlassButton } from '../GlassButton';
+import { RingProgress } from '../RingProgress';
 import { SubjectBadge } from '../SubjectBadge';
 import { tokens, type SubjectKey } from '@studentos/design-tokens';
 
@@ -58,7 +59,6 @@ export const FocusTimer = ({
   const [running, setRunning] = useState(false);
   const completed = useRef(false);
 
-  const progress = useSharedValue(0);
   const glow = useSharedValue(0.4);
 
   useEffect(() => {
@@ -91,11 +91,6 @@ export const FocusTimer = ({
     if (remaining > 0) completed.current = false;
   }, [remaining, onComplete]);
 
-  progress.value = withTiming(total === 0 ? 0 : remaining / total, {
-    duration: tokens.motion.duration.normal,
-    easing: Easing.linear,
-  });
-
   useEffect(() => {
     if (running) {
       glow.value = withRepeat(
@@ -116,36 +111,11 @@ export const FocusTimer = ({
     completed.current = false;
   }, [total]);
 
-  const firstHalf = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${progress.value * 360}deg` }],
-  }));
-  const secondHalf = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${(progress.value - 0.5) * 360}deg` }],
-  }));
   const glowStyle = useAnimatedStyle(() => ({ opacity: glow.value }));
 
   const hue = subject ? tokens.subject[subject] : tokens.accent.primaryStart;
-  // Ring is split into two halves; the right half is masked and only shows past 50%.
-  const showSecond = remaining / total <= 0.5;
-  const fillRatio = remaining / total;
-
-  const halfStyle = {
-    position: 'absolute' as const,
-    width: RING / 2,
-    height: RING,
-    overflow: 'hidden' as const,
-  };
-
-  const arc = (borderColor: string, radius: number) => ({
-    position: 'absolute' as const,
-    top: 0,
-    left: 0,
-    width: RING,
-    height: RING,
-    borderRadius: radius,
-    borderWidth: STROKE,
-    borderColor,
-  });
+  const fillRatio = total === 0 ? 0 : remaining / total;
+  const elapsed = 1 - fillRatio;
 
   return (
     <View style={[{ alignItems: 'center', gap: tokens.space[5] }, style]} testID={testID}>
@@ -174,25 +144,7 @@ export const FocusTimer = ({
           ]}
         />
 
-        {/* Track */}
-        <View
-          style={[
-            arc(tokens.glass.fill, RING / 2),
-            { width: RING - STROKE * 2, height: RING - STROKE * 2, top: STROKE, left: STROKE, opacity: 0.35 },
-          ]}
-        />
-
-        {/* Progress - left half */}
-        <Animated.View style={[halfStyle, { left: 0 }, firstHalf]}>
-          <View style={arc(hue, RING / 2)} />
-        </Animated.View>
-
-        {/* Progress - right half, only visible past 50% remaining */}
-        {showSecond && (
-          <Animated.View style={[halfStyle, { right: 0 }, secondHalf]}>
-            <View style={arc(hue, RING / 2)} />
-          </Animated.View>
-        )}
+        <RingProgress progress={elapsed} size={RING} strokeWidth={STROKE}>
 
         <Text
           style={{
@@ -207,6 +159,7 @@ export const FocusTimer = ({
         <Text style={{ fontSize: tokens.font.label.size, color: tokens.text.tertiary }}>
           {fillRatio > 0 ? `${Math.round(fillRatio * 100)}% left` : 'Complete'}
         </Text>
+        </RingProgress>
       </View>
 
       {interactive && (

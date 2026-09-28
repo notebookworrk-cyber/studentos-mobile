@@ -70,6 +70,12 @@ export interface ActivityDay {
   questionsAnswered: number;
 }
 
+/**
+ * Origin of a note. AI-generated is orthogonal to the other three in the spec,
+ * but is kept in the union so the corner tag renders one shape only.
+ */
+export type NoteKind = 'quick' | 'lecture' | 'revision' | 'ai';
+
 export interface Note {
   id: string;
   subject: SubjectKey;
@@ -77,6 +83,9 @@ export interface Note {
   body: string;
   updatedAt: string;
   pinned: boolean;
+  kind?: NoteKind;
+  /** Concept this note is linked to; unlinked notes show no chip row. */
+  conceptId?: string;
 }
 
 /** The five-state model every UI component in the design system must implement. */

@@ -28,6 +28,7 @@ export { BottomSheet, type BottomSheetProps } from './BottomSheet';
 export { ConfirmationModal, type ConfirmationModalProps } from './ConfirmationModal';
 export { Toast, type ToastProps, type ToastVariant } from './Toast';
 export { FocusTimer, formatCountdown, type FocusTimerProps } from './FocusTimer';
+export { RingProgress, type RingProgressProps, type RingSegment } from './RingProgress';
 
 // Providers
 export { ThemeProvider, useTheme, type ThemeContextValue, type ThemeMode, type GlassIntensity, type AccentVariant } from './providers/ThemeProvider';
