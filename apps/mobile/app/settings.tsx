@@ -1,0 +1,151 @@
+import { ScrollView, Text, View, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { ChevronLeft, Bell, Lock, Database } from 'lucide-react-native';
+import {
+  GlassSurface,
+  GlassCard,
+  SegmentedControl,
+  useTheme,
+  tokens,
+} from '@studentos/ui-components';
+
+const ROWS = [
+  { key: 'notifications', label: 'Notifications', icon: Bell },
+  { key: 'permissions', label: 'Permissions', icon: Lock },
+  { key: 'storage', label: 'Storage & offline', icon: Database },
+] as const;
+
+export default function SettingsScreen() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent } = useTheme();
+
+  return (
+    <ScrollView
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + tokens.space[4] }]}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.header}>
+        <GlassSurface
+          tier="floating"
+          borderRadius={tokens.radius.pill}
+          onPress={() => router.back()}
+          accessibilityLabel="Close settings"
+          style={styles.back}
+        >
+          <ChevronLeft size={22} color={tokens.text.primary} strokeWidth={2} />
+        </GlassSurface>
+        <Text style={styles.title}>Settings</Text>
+      </View>
+
+      <GlassCard tier="primary" padding={4} style={styles.card}>
+        <Setting label="Appearance">
+          <SegmentedControl
+            options={[
+              { label: 'Dark', value: 'dark' },
+              { label: 'Light', value: 'light' },
+              { label: 'System', value: 'system' },
+            ]}
+            value={mode}
+            onChange={(v) => setMode(v as typeof mode)}
+          />
+        </Setting>
+
+        <Setting label="Glass intensity">
+          <SegmentedControl
+            options={[
+              { label: 'Subtle', value: 'subtle' },
+              { label: 'Default', value: 'default' },
+              { label: 'Bold', value: 'bold' },
+            ]}
+            value={glassIntensity}
+            onChange={(v) => setGlassIntensity(v as typeof glassIntensity)}
+          />
+        </Setting>
+
+        <Setting label="Accent">
+          <SegmentedControl
+            options={[
+              { label: 'Focus', value: 'focus' },
+              { label: 'Momentum', value: 'momentum' },
+              { label: 'Growth', value: 'growth' },
+            ]}
+            value={accent}
+            onChange={(v) => setAccent(v as typeof accent)}
+          />
+        </Setting>
+      </GlassCard>
+
+      <GlassCard tier="primary" padding={2} style={styles.card}>
+        {ROWS.map((row) => (
+          <GlassSurface
+            key={row.key}
+            tier="background"
+            borderRadius={tokens.radius.md}
+            onPress={() => {}}
+            style={styles.row}
+          >
+            <row.icon size={18} color={tokens.text.secondary} strokeWidth={2} />
+            <Text style={styles.rowLabel}>{row.label}</Text>
+            <Text style={styles.rowHint}>Soon</Text>
+          </GlassSurface>
+        ))}
+      </GlassCard>
+    </ScrollView>
+  );
+}
+
+const Setting = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <View style={styles.setting}>
+    <Text style={styles.settingLabel}>{label}</Text>
+    {children}
+  </View>
+);
+
+const styles = StyleSheet.create({
+  content: {
+    paddingHorizontal: tokens.space[5],
+    paddingBottom: tokens.space[10] * 2,
+    gap: tokens.space[5],
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: tokens.space[3],
+  },
+  back: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: tokens.font.display.size,
+    fontWeight: tokens.font.display.weight,
+    color: tokens.text.primary,
+  },
+  card: { gap: tokens.space[4] },
+  setting: { gap: tokens.space[2] },
+  settingLabel: {
+    fontSize: tokens.font.label.size,
+    fontWeight: tokens.font.label.weight,
+    color: tokens.text.secondary,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: tokens.space[3],
+    paddingHorizontal: tokens.space[3],
+    paddingVertical: tokens.space[3],
+  },
+  rowLabel: {
+    flex: 1,
+    fontSize: tokens.font.body.size,
+    color: tokens.text.primary,
+  },
+  rowHint: {
+    fontSize: tokens.font.label.size,
+    color: tokens.text.tertiary,
+  },
+});

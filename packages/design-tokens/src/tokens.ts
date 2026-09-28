@@ -8,8 +8,9 @@ export const tokens = {
   background: {
     // Deep indigo-to-violet gradient, diagonal, consistent across all screens
     base: 'linear-gradient(135deg, #1a1f3d 0%, #2d2a5e 50%, #3b3170 100%)',
-    // Same gradient as discrete stops, for expo-linear-gradient (which wants an array).
-    stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as string[],
+    // Same gradient as discrete stops, for expo-linear-gradient.
+    // Typed as a non-empty tuple: LinearGradient requires [string, string, ...].
+    stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as [string, string, ...string[]],
     // Subtle ambient glow/noise texture behind glass layers
     ambientGlow: 'rgba(91, 110, 245, 0.08)',
   },

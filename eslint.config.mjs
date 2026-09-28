@@ -1,6 +1,6 @@
 export default [
   {
-    ignores: ['node_modules/', 'dist/', '.expo/', 'build/', '*.config.*', '*.md', 'tokens.json'],
+    ignores: ['node_modules/', 'dist/', '.expo/', 'build/', '**/*.config.*', '*.md', 'tokens.json'],
   },
   {
     files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],

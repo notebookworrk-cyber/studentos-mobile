@@ -1,0 +1,58 @@
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, View } from 'react-native';
+import { ClerkProvider } from '@clerk/clerk-expo';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { ThemeProvider, WallpaperProvider, tokens } from '@studentos/ui-components';
+import { GradientBackground } from '../components/GradientBackground';
+import { tokenCache } from '../lib/tokenCache';
+
+// Clerk only authenticates when a key is configured; without one the app
+// boots and every screen still renders, so auth is opt-in per environment.
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: tokens.background.stops[0],
+  },
+});
+
+const App = (
+  <GestureHandlerRootView style={styles.root}>
+    <SafeAreaProvider>
+      <ThemeProvider defaultMode="dark">
+        <WallpaperProvider>
+          <View style={styles.root}>
+            <GradientBackground />
+            <StatusBar style="light" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: 'transparent' },
+                animation: 'fade',
+              }}
+            >
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="focus"
+                options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}
+              />
+              <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+            </Stack>
+          </View>
+        </WallpaperProvider>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  </GestureHandlerRootView>
+);
+
+export default function RootLayout() {
+  if (!publishableKey) return App;
+  return (
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+      {App}
+    </ClerkProvider>
+  );
+}

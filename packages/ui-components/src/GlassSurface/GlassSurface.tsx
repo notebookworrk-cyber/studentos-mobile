@@ -1,9 +1,13 @@
 import React, { forwardRef, useMemo } from 'react';
 import { View, StyleSheet, Platform, Pressable, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing } from 'react-native-reanimated';
+import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing, default as Animated } from 'react-native-reanimated';
 import { tokens, type GlassTier } from '@studentos/design-tokens';
 import { shadowStyle } from '../utils/shadows';
+
+// Reanimated 4 returns a branded style handle that only animated components accept.
+const AnimatedView = Animated.createAnimatedComponent(View);
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export interface GlassSurfaceProps {
   /** Glass tier determining blur, opacity, and shadow */
@@ -136,14 +140,14 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
 
     if (!onPress) {
       return (
-        <View ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityState={accessibilityState}>
+        <AnimatedView ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityState={accessibilityState}>
           {body()}
-        </View>
+        </AnimatedView>
       );
     }
 
     return (
-      <Pressable
+      <AnimatedPressable
         onPress={onPress}
         onLongPress={onLongPress}
         onPressIn={handlePressIn}
@@ -158,7 +162,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
         style={[surfaceStyle, animatedStyle, style]}
       >
         {body()}
-      </Pressable>
+      </AnimatedPressable>
     );
   }
 );

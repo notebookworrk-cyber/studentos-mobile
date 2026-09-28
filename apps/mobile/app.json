@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "StudentOS",
+    "slug": "studentos",
+    "scheme": "studentos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#1a1f3d",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1f3d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.studentos.app"
+    },
+    "android": {
+      "package": "com.studentos.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1a1f3d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -37,7 +37,7 @@ export const ThemeProvider = ({
   const [mode, setMode] = useState<ThemeMode>(defaultMode);
   const [glassIntensity, setGlassIntensity] = useState<GlassIntensity>(defaultGlassIntensity);
   const [accent, setAccent] = useState<AccentVariant>(defaultAccent);
-  const [resolvedColorScheme, setResolvedColorScheme] = useState<ColorSchemeName>('dark');
+  const [resolvedColorScheme, setResolvedColorScheme] = useState<ColorSchemeName | null | undefined>('dark');
 
   useEffect(() => {
     const subscription = Appearance.addChangeListener(({ colorScheme }) => {
@@ -47,7 +47,8 @@ export const ThemeProvider = ({
     return () => subscription?.remove();
   }, []);
 
-  const effectiveScheme = mode === 'system' ? resolvedColorScheme : mode;
+  // The glass design system is dark-only, so an unreported system scheme falls back to dark.
+  const effectiveScheme = mode === 'system' ? (resolvedColorScheme ?? 'dark') : mode;
 
   const value = {
     mode,

@@ -2,9 +2,13 @@ import React, { forwardRef } from 'react';
 import type { View} from 'react-native';
 import { Text, Pressable, StyleSheet, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSharedValue, useAnimatedStyle, withSpring, withTiming } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { tokens } from '@studentos/design-tokens';
 import type { LucideIcon } from 'lucide-react-native';
 import { shadowStyle } from '../utils/shadows';
+
+// Reanimated 4 returns a branded style handle that only animated components accept.
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonVariant = 'primary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -105,7 +109,7 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
     };
 
     return (
-      <Pressable
+      <AnimatedPressable
         ref={ref}
         onPress={isDisabled ? undefined : onPress}
         disabled={isDisabled}
@@ -136,7 +140,7 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
           {loading ? 'Loading...' : title}
         </Text>
         {TrailingIcon && !loading && <TrailingIcon size={sizeConfig.iconSize} color={variantConfig.textColor} strokeWidth={2} />}
-      </Pressable>
+      </AnimatedPressable>
     );
   }
 );
