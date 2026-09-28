@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeProvider, WallpaperProvider, tokens } from '@studentos/ui-components';
 import { GradientBackground } from '../components/GradientBackground';
 import { NotesProvider } from '../lib/notesStore';
+import { ProfileProvider } from '../lib/profileStore';
 import { tokenCache } from '../lib/tokenCache';
 
 // Clerk only authenticates when a key is configured; without one the app
@@ -25,27 +26,29 @@ const App = (
     <SafeAreaProvider>
       <ThemeProvider defaultMode="dark">
         <WallpaperProvider>
-          <NotesProvider>
-            <View style={styles.root}>
-              <GradientBackground />
-              <StatusBar style="light" />
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: 'transparent' },
-                  animation: 'fade',
-                }}
-              >
-                <Stack.Screen name="(tabs)" />
-                <Stack.Screen
-                  name="focus"
-                  options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}
-                />
-                <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
-                <Stack.Screen name="notes/editor" options={{ presentation: 'modal' }} />
-              </Stack>
-            </View>
-          </NotesProvider>
+          <ProfileProvider>
+            <NotesProvider>
+              <View style={styles.root}>
+                <GradientBackground />
+                <StatusBar style="light" />
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: 'transparent' },
+                    animation: 'fade',
+                  }}
+                >
+                  <Stack.Screen name="(tabs)" />
+                  <Stack.Screen
+                    name="focus"
+                    options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }}
+                  />
+                  <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
+                  <Stack.Screen name="notes/editor" options={{ presentation: 'modal' }} />
+                </Stack>
+              </View>
+            </NotesProvider>
+          </ProfileProvider>
         </WallpaperProvider>
       </ThemeProvider>
     </SafeAreaProvider>

@@ -1,7 +1,7 @@
 import { ScrollView, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, Bell, Lock, Database } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Bell, Lock, Database, User } from 'lucide-react-native';
 import {
   GlassSurface,
   GlassCard,
@@ -9,6 +9,7 @@ import {
   useTheme,
   tokens,
 } from '@studentos/ui-components';
+import { useProfile } from '../lib/profileStore';
 
 const ROWS = [
   { key: 'notifications', label: 'Notifications', icon: Bell },
@@ -20,6 +21,7 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent } = useTheme();
+  const { profile } = useProfile();
 
   return (
     <ScrollView
@@ -75,6 +77,23 @@ export default function SettingsScreen() {
             onChange={(v) => setAccent(v as typeof accent)}
           />
         </Setting>
+      </GlassCard>
+
+      <GlassCard tier="primary" padding={2} style={styles.card}>
+        <GlassSurface
+          tier="background"
+          borderRadius={tokens.radius.md}
+          onPress={() => router.push('/settings/profile')}
+          accessibilityLabel="Edit profile"
+          style={styles.row}
+        >
+          <User size={18} color={tokens.text.secondary} strokeWidth={2} />
+          <Text style={styles.rowLabel}>Profile</Text>
+          <Text style={styles.rowHint} numberOfLines={1}>
+            {profile.name || 'Not set'}
+          </Text>
+          <ChevronRight size={16} color={tokens.text.tertiary} strokeWidth={2} />
+        </GlassSurface>
       </GlassCard>
 
       <GlassCard tier="primary" padding={2} style={styles.card}>

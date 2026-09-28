@@ -13,24 +13,27 @@ import {
   type SubjectKey,
 } from '@studentos/ui-components';
 import { TimeCard } from '../../components/TimeCard';
+import { useProfile } from '../../lib/profileStore';
 
 const SUBJECTS: SubjectKey[] = ['biology', 'math', 'physics', 'chemistry', 'english', 'history'];
 
 // Spec 4.1 time-band fallback — shown when there is no plan/engine data to override it.
-const NAME = 'Lucky';
-
-function greetingFor(hour: number): string {
-  if (hour < 3) return `Hey night owl. You're still studying, ${NAME}?`;
+function greetingFor(hour: number, name: string): string {
+  const who = name.trim() || '';
+  const tail = who ? `, ${who}` : '';
+  if (hour < 3) return `Hey night owl. You're still studying${tail}?`;
   if (hour < 5) return "It's really late. Tomorrow-you deserves some sleep.";
-  if (hour < 11) return `Good morning, ${NAME}.`;
-  if (hour < 16) return `Good afternoon, ${NAME}.`;
-  if (hour < 21) return `Good evening, ${NAME}.`;
-  return `Still got things to finish, ${NAME}?`;
+  if (hour < 11) return `Good morning${tail}.`;
+  if (hour < 16) return `Good afternoon${tail}.`;
+  if (hour < 21) return `Good evening${tail}.`;
+  return `Still got things to finish${tail}?`;
 }
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { profile } = useProfile();
+  const shownSubjects = profile.subjects.length > 0 ? profile.subjects : SUBJECTS;
 
   return (
     <ScrollView
@@ -38,7 +41,7 @@ export default function HomeScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.header}>
-        <Text style={styles.hello}>{greetingFor(new Date().getHours())}</Text>
+        <Text style={styles.hello}>{greetingFor(new Date().getHours(), profile.name)}</Text>
         <GlassSurface
           tier="floating"
           borderRadius={tokens.radius.pill}
@@ -81,7 +84,7 @@ export default function HomeScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Subjects</Text>
         <View style={styles.chips}>
-          {SUBJECTS.map((s) => (
+          {shownSubjects.map((s) => (
             <GlassChip key={s} subject={s} label={s.charAt(0).toUpperCase() + s.slice(1)} />
           ))}
         </View>
