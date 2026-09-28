@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { SubjectKey } from '@studentos/ui-components';
+import { tokens, type SubjectKey } from '@studentos/ui-components';
 
 /**
  * Local-only student profile (Settings -> Profile, spec 10.1). User-owned data,
@@ -13,6 +13,8 @@ export interface StudentProfile {
   school: string;
   academicYear: string;
   subjects: SubjectKey[];
+  /** Wallpaper preset id from tokens.wallpaper.presets */
+  wallpaperId: string;
 }
 
 const STORAGE_KEY = 'studentos.profile.v1';
@@ -23,6 +25,7 @@ export const DEFAULT_PROFILE: StudentProfile = {
   school: '',
   academicYear: '',
   subjects: [],
+  wallpaperId: tokens.wallpaper.defaultId,
 };
 
 interface ProfileContextValue {

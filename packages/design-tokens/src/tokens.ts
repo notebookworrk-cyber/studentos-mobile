@@ -1,6 +1,9 @@
 // @studentos/design-tokens - Single source of truth for StudentOS Liquid Glass design system
 // Extracted pixel-faithfully from UI showcase reference
 
+/** Non-empty gradient stops: expo-linear-gradient requires [string, string, ...]. */
+type Stops = [string, string, ...string[]];
+
 export const tokens = {
   // ============================================================================
   // BACKGROUND
@@ -13,6 +16,21 @@ export const tokens = {
     stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as [string, string, ...string[]],
     // Subtle ambient glow/noise texture behind glass layers
     ambientGlow: 'rgba(91, 110, 245, 0.08)',
+  },
+
+  // ============================================================================
+  // WALLPAPER PRESETS (Settings -> Personalization)
+  // ============================================================================
+  wallpaper: {
+    defaultId: 'indigo',
+    // Every preset stays dark and low-chroma: glass surfaces sit on top of these
+    // and must keep their contrast floors in all four.
+    presets: [
+      { id: 'indigo', name: 'Indigo', stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as Stops },
+      { id: 'ocean', name: 'Ocean', stops: ['#0b1d33', '#123a52', '#1a5a72'] as Stops },
+      { id: 'plum', name: 'Plum', stops: ['#1c1024', '#33173f', '#4a2159'] as Stops },
+      { id: 'forest', name: 'Forest', stops: ['#0c1a17', '#123328', '#1a4a37'] as Stops },
+    ],
   },
 
   // ============================================================================

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ClerkProvider } from '@clerk/clerk-expo';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { ThemeProvider, WallpaperProvider, tokens } from '@studentos/ui-components';
+import { ThemeProvider, tokens } from '@studentos/ui-components';
 import { GradientBackground } from '../components/GradientBackground';
 import { NotesProvider } from '../lib/notesStore';
 import { ProfileProvider } from '../lib/profileStore';
@@ -25,7 +25,6 @@ const App = (
   <GestureHandlerRootView style={styles.root}>
     <SafeAreaProvider>
       <ThemeProvider defaultMode="dark">
-        <WallpaperProvider>
           <ProfileProvider>
             <NotesProvider>
               <View style={styles.root}>
@@ -49,7 +48,6 @@ const App = (
               </View>
             </NotesProvider>
           </ProfileProvider>
-        </WallpaperProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   </GestureHandlerRootView>

@@ -1,7 +1,8 @@
-import { ScrollView, Text, View, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight, Bell, Lock, Database, User } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ChevronLeft, ChevronRight, Bell, Lock, Database, User, Check } from 'lucide-react-native';
 import {
   GlassSurface,
   GlassCard,
@@ -21,7 +22,7 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent } = useTheme();
-  const { profile } = useProfile();
+  const { profile, update } = useProfile();
 
   return (
     <ScrollView
@@ -76,6 +77,37 @@ export default function SettingsScreen() {
             value={accent}
             onChange={(v) => setAccent(v as typeof accent)}
           />
+        </Setting>
+      </GlassCard>
+
+      <GlassCard tier="primary" padding={4} style={styles.card}>
+        <Setting label="Wallpaper">
+          <View style={styles.swatches}>
+            {tokens.wallpaper.presets.map((preset) => {
+              const selected = preset.id === profile.wallpaperId;
+              return (
+                <Pressable
+                  key={preset.id}
+                  onPress={() => update({ wallpaperId: preset.id })}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={`${preset.name} wallpaper`}
+                  style={[styles.swatch, selected && styles.swatchSelected]}
+                >
+                  <LinearGradient
+                    colors={preset.stops}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.swatchFill}
+                  >
+                    {selected ? (
+                      <Check size={16} color={tokens.text.primary} strokeWidth={2.5} />
+                    ) : null}
+                  </LinearGradient>
+                </Pressable>
+              );
+            })}
+          </View>
         </Setting>
       </GlassCard>
 
@@ -166,5 +198,26 @@ const styles = StyleSheet.create({
   rowHint: {
     fontSize: tokens.font.label.size,
     color: tokens.text.tertiary,
+  },
+  swatches: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: tokens.space[3],
+  },
+  swatch: {
+    width: 72,
+    height: 48,
+    borderRadius: tokens.radius.sm,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    overflow: 'hidden',
+  },
+  swatchSelected: {
+    borderColor: tokens.accent.primaryStart,
+  },
+  swatchFill: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
