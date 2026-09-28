@@ -26,6 +26,10 @@ export interface FocusTimerProps {
   onMinuteTick?: (remaining: number) => void;
   /** Enables the pause / resume / reset controls */
   interactive?: boolean;
+  /** Controlled run state — Focus Mode drives the timer from its own pill controls */
+  running?: boolean;
+  /** Reports toggles from the built-in controls (and lets callers wire their own) */
+  onRunningChange?: (running: boolean) => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
@@ -41,9 +45,8 @@ export function formatCountdown(seconds: number): string {
 }
 
 /**
- * Countdown ring built from two rotating half-discs - avoids pulling in
- * react-native-svg for one circle. Runs entirely off a local interval:
- * Focus Mode must keep counting with no network.
+ * Countdown ring drawn with react-native-svg (RingProgress). Runs entirely off a
+ * local interval: Focus Mode must keep counting with no network.
  */
 export const FocusTimer = ({
   minutes,
@@ -51,13 +54,27 @@ export const FocusTimer = ({
   onComplete,
   onMinuteTick,
   interactive = true,
+  running: controlledRunning,
+  onRunningChange,
   style,
   testID,
 }: FocusTimerProps) => {
   const total = minutes * 60;
   const [remaining, setRemaining] = useState(total);
-  const [running, setRunning] = useState(false);
+  const [internalRunning, setInternalRunning] = useState(false);
   const completed = useRef(false);
+
+  const controlled = controlledRunning !== undefined;
+  const running = controlled ? controlledRunning : internalRunning;
+
+  const setRunning = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const value = typeof next === 'function' ? next(running) : next;
+      if (!controlled) setInternalRunning(value);
+      onRunningChange?.(value);
+    },
+    [running, controlled, onRunningChange],
+  );
 
   const glow = useSharedValue(0.4);
 
