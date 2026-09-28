@@ -12,8 +12,21 @@ import {
   tokens,
   type SubjectKey,
 } from '@studentos/ui-components';
+import { TimeCard } from '../../components/TimeCard';
 
 const SUBJECTS: SubjectKey[] = ['biology', 'math', 'physics', 'chemistry', 'english', 'history'];
+
+// Spec 4.1 time-band fallback — shown when there is no plan/engine data to override it.
+const NAME = 'Lucky';
+
+function greetingFor(hour: number): string {
+  if (hour < 3) return `Hey night owl. You're still studying, ${NAME}?`;
+  if (hour < 5) return "It's really late. Tomorrow-you deserves some sleep.";
+  if (hour < 11) return `Good morning, ${NAME}.`;
+  if (hour < 16) return `Good afternoon, ${NAME}.`;
+  if (hour < 21) return `Good evening, ${NAME}.`;
+  return `Still got things to finish, ${NAME}?`;
+}
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -25,10 +38,7 @@ export default function HomeScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.header}>
-        <View style={styles.greeting}>
-          <Text style={styles.hello}>Good evening</Text>
-          <Text style={styles.name}>Lucky</Text>
-        </View>
+        <Text style={styles.hello}>{greetingFor(new Date().getHours())}</Text>
         <GlassSurface
           tier="floating"
           borderRadius={tokens.radius.pill}
@@ -39,6 +49,8 @@ export default function HomeScreen() {
           <Settings size={20} color={tokens.text.primary} strokeWidth={2} />
         </GlassSurface>
       </View>
+
+      <TimeCard />
 
       <GlassButton
         title="Start focus session"
@@ -89,20 +101,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  greeting: { gap: tokens.space[1] },
   iconButton: {
     width: 44,
     height: 44,
+    marginLeft: tokens.space[4],
     alignItems: 'center',
     justifyContent: 'center',
   },
   hello: {
-    fontSize: tokens.font.body.size,
-    color: tokens.text.secondary,
-  },
-  name: {
+    flex: 1,
+    flexShrink: 1,
     fontSize: tokens.font.display.size,
     fontWeight: tokens.font.display.weight,
+    lineHeight: tokens.font.display.size * 1.25,
     color: tokens.text.primary,
   },
   section: { gap: tokens.space[3] },

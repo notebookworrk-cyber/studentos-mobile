@@ -22,6 +22,7 @@ export interface GlassSurfaceProps {
   onLongPress?: () => void;
   /** Accessibility label */
   accessibilityLabel?: string;
+  accessibilityHint?: string;
   /** Accessibility state (selected/disabled/busy) */
   accessibilityState?: AccessibilityState;
   /** Test ID */
@@ -56,8 +57,9 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
       children,
       onPress,
       onLongPress,
-      accessibilityLabel,
-      accessibilityState,
+  accessibilityLabel,
+  accessibilityHint,
+  accessibilityState,
       testID,
       disablePressAnimation = false,
       disableFocusRing = false,
@@ -140,7 +142,7 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
 
     if (!onPress) {
       return (
-        <AnimatedView ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityState={accessibilityState}>
+        <AnimatedView ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityHint={accessibilityHint} accessibilityState={accessibilityState}>
           {body()}
         </AnimatedView>
       );
