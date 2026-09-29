@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { View, Text, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassButton } from '../GlassButton';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import type { LucideIcon } from 'lucide-react-native';
 
 export interface EmptyStateProps {
@@ -19,6 +19,7 @@ export interface EmptyStateProps {
 
 export const EmptyState = forwardRef<View, EmptyStateProps>(
   ({ title, message, icon: Icon, actionLabel, onAction, style, testID }, ref) => {
+    const { tokens } = useTheme();
     return (
       <View
         ref={ref}

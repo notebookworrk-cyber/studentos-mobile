@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ViewStyle} from 'react-native';
 import { View, Image, Text } from 'react-native';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface AvatarRingProps {
   /** Image source */
@@ -26,6 +26,7 @@ export const AvatarRing = ({
   style,
   testID,
 }: AvatarRingProps) => {
+  const { tokens } = useTheme();
   const showImage = !!source;
   const initials = name
     ?.split(' ')

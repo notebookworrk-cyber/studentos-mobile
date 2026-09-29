@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useColorScheme } from 'react-native';
 import { ClerkProvider } from '@clerk/clerk-expo';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeProvider, tokens } from '@studentos/ui-components';
+import { resolveTokens } from '@studentos/design-tokens';
 import { GradientBackground } from '../components/GradientBackground';
 import { NotesProvider } from '../lib/notesStore';
 import { ProfileProvider, useProfile } from '../lib/profileStore';
@@ -28,8 +29,14 @@ const styles = StyleSheet.create({
  */
 const Shell = ({ children }: { children: ReactNode }) => {
   const { profile, ready } = useProfile();
+  // Outside ThemeProvider, so resolve the scheme the same way it does and
+  // paint the root View before children mount (no flash of the wrong base).
+  const systemScheme = useColorScheme();
+  const mode = ready ? profile.mode : 'system';
+  const scheme = mode === 'system' ? (systemScheme === 'light' ? 'light' : 'dark') : mode;
+  const baseColor = resolveTokens(scheme).background.stops[0];
 
-  if (!ready) return <View style={styles.root} />;
+  if (!ready) return <View style={[styles.root, { backgroundColor: baseColor }]} />;
 
   return (
     <ThemeProvider
@@ -37,9 +44,9 @@ const Shell = ({ children }: { children: ReactNode }) => {
       defaultGlassIntensity={profile.glassIntensity}
       defaultAccent={profile.accent}
     >
-      <View style={styles.root}>
+      <View style={[styles.root, { backgroundColor: baseColor }]}>
         <GradientBackground />
-        <StatusBar style="light" />
+        <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
         {children}
       </View>
     </ThemeProvider>

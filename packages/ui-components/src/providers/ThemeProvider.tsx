@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import type { ColorSchemeName } from 'react-native';
 import { Appearance } from 'react-native';
-import { tokens, type Tokens } from '@studentos/design-tokens';
+import { resolveTokens, type Tokens, type ThemeScheme } from '@studentos/design-tokens';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type GlassIntensity = 'subtle' | 'default' | 'bold';
@@ -50,21 +50,23 @@ export const ThemeProvider = ({
     return () => subscription?.remove();
   }, []);
 
-  // The glass design system is dark-only, so an unreported system scheme falls back to dark.
-  const effectiveScheme = mode === 'system' ? (resolvedColorScheme ?? 'dark') : mode;
-  const variant = tokens.accent.variants[accent];
+  // An unreported system scheme falls back to dark.
+  const scheme: ThemeScheme =
+    mode === 'system' ? (resolvedColorScheme === 'light' ? 'light' : 'dark') : mode;
+  const themeTokens = useMemo(() => resolveTokens(scheme), [scheme]);
+  const variant = themeTokens.accent.variants[accent];
 
   const value = {
     mode,
     setMode,
-    resolvedColorScheme: effectiveScheme,
+    resolvedColorScheme: scheme,
     glassIntensity,
     setGlassIntensity,
     accent,
     setAccent,
     accentStart: variant.start,
     accentEnd: variant.end,
-    tokens,
+    tokens: themeTokens,
   };
 
   return (

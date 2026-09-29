@@ -4,6 +4,7 @@ import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from '
 import { BlurView } from 'expo-blur';
 import { CheckCircle2, AlertTriangle, Info, XCircle, X } from 'lucide-react-native';
 import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import { shadowStyle } from '../utils/shadows';
 import type { LucideIcon } from 'lucide-react-native';
 
@@ -45,6 +46,7 @@ export const Toast = ({
   style,
   testID,
 }: ToastProps) => {
+  const { tokens } = useTheme();
   const progress = useSharedValue(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 

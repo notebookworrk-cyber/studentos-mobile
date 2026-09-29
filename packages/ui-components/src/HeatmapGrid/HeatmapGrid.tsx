@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { View, Text, type StyleProp, type ViewStyle } from 'react-native';
-import { tokens } from '@studentos/design-tokens';
 import { withAlpha } from '../utils/color';
 import { useTheme } from '../providers/ThemeProvider';
 import type { ActivityDay } from '@studentos/shared-types';
@@ -40,7 +39,7 @@ export const HeatmapGrid = ({
   style,
   testID,
 }: HeatmapGridProps) => {
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
   const { cells, maxMinutes } = useMemo(() => {
     const byDate = new Map(data.map((d) => [d.date, d]));
     const total = weeks * 7;

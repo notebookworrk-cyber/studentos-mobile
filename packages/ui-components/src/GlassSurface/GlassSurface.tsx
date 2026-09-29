@@ -2,7 +2,7 @@ import React, { forwardRef, useMemo } from 'react';
 import { View, StyleSheet, Platform, Pressable, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing, default as Animated } from 'react-native-reanimated';
-import { tokens, type GlassTier } from '@studentos/design-tokens';
+import type { GlassTier, Tokens } from '@studentos/design-tokens';
 import { shadowStyle } from '../utils/shadows';
 import { getRgbaAlpha, setRgbaAlpha, withAlpha } from '../utils/color';
 import { useTheme } from '../providers/ThemeProvider';
@@ -42,7 +42,7 @@ export interface GlassSurfaceProps {
 }
 
 /** Uniform view of a tier: not every tier declares a shadow, so widen the union. */
-type TierConfig = { fill: string; blur: number; shadow?: keyof typeof tokens.shadow };
+type TierConfig = { fill: string; blur: number; shadow?: keyof Tokens['shadow'] };
 
 /**
  * Token blur is a CSS px radius (12-30); BlurView.intensity is 1-100.
@@ -71,8 +71,8 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
     },
     ref
   ) => {
+    const { glassIntensity, accentStart, tokens } = useTheme();
     const tierConfig: TierConfig = tokens.glass.tiers[tier];
-    const { glassIntensity, accentStart } = useTheme();
     const pressScale = useSharedValue(1);
     const focusOpacity = useSharedValue(0);
 

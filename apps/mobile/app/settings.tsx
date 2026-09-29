@@ -8,11 +8,11 @@ import {
   GlassCard,
   SegmentedControl,
   useTheme,
-  tokens,
   type AccentVariant,
   type GlassIntensity,
   type ThemeMode,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { useProfile } from '../lib/profileStore';
 
 const ROWS = [
@@ -24,7 +24,8 @@ const ROWS = [
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent, accentStart } = useTheme();
+  const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent, accentStart, tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const { profile, update } = useProfile();
 
   // Theme state lives in ThemeProvider for rendering and in the profile for
@@ -44,6 +45,14 @@ export default function SettingsScreen() {
     setAccent(next);
     update({ accent: next });
   };
+
+  // Declared here, not at module scope: it reads the themed styles object.
+  const Setting = ({ label, children }: { label: string; children: React.ReactNode }) => (
+    <View style={styles.setting}>
+      <Text style={styles.settingLabel}>{label}</Text>
+      {children}
+    </View>
+  );
 
   return (
     <ScrollView
@@ -168,23 +177,16 @@ export default function SettingsScreen() {
   );
 }
 
-const Setting = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <View style={styles.setting}>
-    <Text style={styles.settingLabel}>{label}</Text>
-    {children}
-  </View>
-);
-
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[5],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[5],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   back: {
     width: 44,
@@ -193,42 +195,42 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
-  card: { gap: tokens.space[4] },
-  setting: { gap: tokens.space[2] },
+  card: { gap: t.space[4] },
+  setting: { gap: t.space[2] },
   settingLabel: {
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.secondary,
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.secondary,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[3],
-    paddingHorizontal: tokens.space[3],
-    paddingVertical: tokens.space[3],
+    gap: t.space[3],
+    paddingHorizontal: t.space[3],
+    paddingVertical: t.space[3],
   },
   rowLabel: {
     flex: 1,
-    fontSize: tokens.font.body.size,
-    color: tokens.text.primary,
+    fontSize: t.font.body.size,
+    color: t.text.primary,
   },
   rowHint: {
-    fontSize: tokens.font.label.size,
-    color: tokens.text.tertiary,
+    fontSize: t.font.label.size,
+    color: t.text.tertiary,
   },
   swatches: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   swatch: {
     width: 72,
     height: 48,
-    borderRadius: tokens.radius.sm,
+    borderRadius: t.radius.sm,
     borderWidth: 2,
     borderColor: 'transparent',
     overflow: 'hidden',

@@ -28,12 +28,6 @@ const SIZE_CONFIG: Record<ButtonSize, SizeConfig> = {
   lg: { height: 52, paddingHorizontal: tokens.space[5], fontSize: 14, iconSize: 20, gap: tokens.space[3] },
 };
 
-const VARIANT_STYLES: Record<ButtonVariant, { fill: string; textColor: string }> = {
-  primary: { fill: tokens.accent.primaryStart, textColor: tokens.text.onAccent },
-  ghost: { fill: tokens.glass.fillInteractive, textColor: tokens.text.primary },
-  danger: { fill: tokens.accent.error, textColor: tokens.text.onAccent },
-};
-
 export interface GlassButtonProps {
   /** Button variant */
   variant?: ButtonVariant;
@@ -83,8 +77,10 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
     ref
   ) => {
     const sizeConfig = SIZE_CONFIG[size];
-    const { accentStart } = useTheme();
-    const variantConfig = VARIANT_STYLES[variant];
+    const { accentStart, tokens } = useTheme();
+    const textColor = variant === 'ghost' ? tokens.text.primary : tokens.text.onAccent;
+    const fill =
+      variant === 'primary' ? accentStart : variant === 'ghost' ? tokens.glass.fillInteractive : tokens.accent.error;
     const isDisabled = disabled || loading;
     const pressScale = useSharedValue(1);
 
@@ -100,7 +96,7 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
       alignItems: 'center',
       gap: sizeConfig.gap,
       borderRadius: tokens.radius.md,
-      backgroundColor: variant === 'primary' ? accentStart : variantConfig.fill,
+      backgroundColor: fill,
       ...(variant === 'primary' || variant === 'danger'
         ? shadowStyle('elevated')
         : {
@@ -127,21 +123,21 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
         accessibilityState={{ disabled: !!isDisabled, busy: loading }}
         testID={testID}
       >
-        {Icon && !loading && <Icon size={sizeConfig.iconSize} color={variantConfig.textColor} strokeWidth={2} />}
+        {Icon && !loading && <Icon size={sizeConfig.iconSize} color={textColor} strokeWidth={2} />}
         <Text
           numberOfLines={1}
           style={[
             {
               fontSize: sizeConfig.fontSize,
               fontWeight: tokens.font.title.weight,
-              color: variantConfig.textColor,
+              color: textColor,
             },
             textStyle,
           ]}
         >
           {loading ? 'Loading...' : title}
         </Text>
-        {TrailingIcon && !loading && <TrailingIcon size={sizeConfig.iconSize} color={variantConfig.textColor} strokeWidth={2} />}
+        {TrailingIcon && !loading && <TrailingIcon size={sizeConfig.iconSize} color={textColor} strokeWidth={2} />}
       </AnimatedPressable>
     );
   }

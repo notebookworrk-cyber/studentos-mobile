@@ -1,10 +1,13 @@
 import { ScrollView, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CalendarDays } from 'lucide-react-native';
-import { EmptyState, HeatmapGrid, tokens } from '@studentos/ui-components';
+import { EmptyState, HeatmapGrid, useTheme } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 
 export default function CalendarScreen() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
 
   return (
     <ScrollView
@@ -32,22 +35,22 @@ export default function CalendarScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[6],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[6],
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
-  section: { gap: tokens.space[3] },
+  section: { gap: t.space[3] },
   sectionTitle: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
-  empty: { paddingVertical: tokens.space[6] },
+  empty: { paddingVertical: t.space[6] },
 });

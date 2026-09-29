@@ -2,7 +2,8 @@ import React, { forwardRef } from 'react';
 import { View, Text, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
 import { SubjectBadge } from '../SubjectBadge';
-import { tokens, type SubjectKey } from '@studentos/design-tokens';
+import type { SubjectKey } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import type { StudyBlock, StudyMode } from '@studentos/shared-types';
 
 const MODE_LABEL: Record<StudyMode, string> = {
@@ -30,6 +31,7 @@ export function formatTime(startMinute: number): string {
 
 export const EventBlock = forwardRef<View, EventBlockProps>(
   ({ block, onPress, showMode = true, style, testID }, ref) => {
+  const { tokens } = useTheme();
     return (
       <GlassSurface
         ref={ref}

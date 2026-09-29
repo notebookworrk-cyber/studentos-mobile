@@ -48,7 +48,7 @@ export const GlassTabBar = ({
   style,
   testID,
 }: GlassTabBarProps) => {
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
   // Width of one tab, and where the pill should sit. Both start unmeasured.
   const tabWidth = useSharedValue(0);
   const indicatorX = useSharedValue(0);

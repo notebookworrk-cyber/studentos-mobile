@@ -9,8 +9,10 @@ import {
   GlassChip,
   GlassSurface,
   tokens,
+  useTheme,
   type SubjectKey,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { useProfile } from '../../lib/profileStore';
 
 const SUBJECTS = Object.keys(tokens.subject) as SubjectKey[];
@@ -26,6 +28,8 @@ type FieldKey = (typeof FIELDS)[number]['key'];
 
 export default function ProfileEditor() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const router = useRouter();
   const { profile, update } = useProfile();
 
@@ -107,16 +111,16 @@ export default function ProfileEditor() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[5],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[5],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   back: {
     width: 44,
@@ -125,42 +129,42 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
-  card: { gap: tokens.space[4] },
-  field: { gap: tokens.space[2] },
+  card: { gap: t.space[4] },
+  field: { gap: t.space[2] },
   label: {
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.secondary,
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.secondary,
   },
   input: {
-    paddingHorizontal: tokens.space[3],
+    paddingHorizontal: t.space[3],
     minHeight: 44,
     justifyContent: 'center',
   },
   textInput: {
     flex: 1,
     padding: 0,
-    fontSize: tokens.font.body.size,
-    color: tokens.text.primary,
+    fontSize: t.font.body.size,
+    color: t.text.primary,
   },
-  subjectsBlock: { gap: tokens.space[2] },
+  subjectsBlock: { gap: t.space[2] },
   sectionTitle: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
   sectionHint: {
-    fontSize: tokens.font.label.size,
-    color: tokens.text.tertiary,
+    fontSize: t.font.label.size,
+    color: t.text.tertiary,
   },
   chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tokens.space[2],
-    marginTop: tokens.space[1],
+    gap: t.space[2],
+    marginTop: t.space[1],
   },
 });

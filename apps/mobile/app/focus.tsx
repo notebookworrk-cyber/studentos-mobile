@@ -10,10 +10,10 @@ import {
   FocusTimer,
   SubjectBadge,
   StatRow,
-  tokens,
   useTheme,
   type SubjectKey,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 
 // Locked until a real subject is in session state.
 const SUBJECT: SubjectKey = 'biology';
@@ -25,7 +25,8 @@ const ACCIDENTAL_EXIT_MS = 5000;
 export default function FocusModeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
+  const styles = makeStyles(tokens);
 
   const [running, setRunning] = useState(true);
   const [done, setDone] = useState(false);
@@ -176,27 +177,27 @@ export default function FocusModeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   root: {
     flex: 1,
-    paddingHorizontal: tokens.space[5],
+    paddingHorizontal: t.space[5],
     justifyContent: 'space-between',
-    backgroundColor: tokens.background.stops[0],
+    backgroundColor: t.background.stops[0],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
-  headerText: { flex: 1, gap: tokens.space[1] },
+  headerText: { flex: 1, gap: t.space[1] },
   subject: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
   topic: {
-    fontSize: tokens.font.body.size,
-    color: tokens.text.secondary,
+    fontSize: t.font.body.size,
+    color: t.text.secondary,
   },
   close: {
     width: 44,
@@ -206,25 +207,25 @@ const styles = StyleSheet.create({
   },
   confirm: {
     alignItems: 'center',
-    gap: tokens.space[3],
-    paddingVertical: tokens.space[4],
+    gap: t.space[3],
+    paddingVertical: t.space[4],
   },
   confirmText: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
   confirmActions: {
     flexDirection: 'row',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   center: {
     alignItems: 'center',
-    gap: tokens.space[5],
+    gap: t.space[5],
   },
   dots: {
     flexDirection: 'row',
-    gap: tokens.space[2],
+    gap: t.space[2],
   },
   dot: {
     width: 8,
@@ -232,16 +233,16 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   paused: {
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.tertiary,
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.tertiary,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
   controls: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: tokens.space[5],
+    gap: t.space[5],
   },
   control: {
     width: 56,
@@ -251,15 +252,15 @@ const styles = StyleSheet.create({
   },
   doneRoot: {
     justifyContent: 'center',
-    gap: tokens.space[8],
+    gap: t.space[8],
   },
   doneCard: {
-    gap: tokens.space[4],
-    padding: tokens.space[6],
-    borderRadius: tokens.radius.lg,
-    backgroundColor: tokens.glass.fillElevated,
+    gap: t.space[4],
+    padding: t.space[6],
+    borderRadius: t.radius.lg,
+    backgroundColor: t.glass.fillElevated,
     borderWidth: 1,
-    borderColor: tokens.glass.border,
+    borderColor: t.glass.border,
     alignItems: 'center',
   },
   doneBadge: {
@@ -271,8 +272,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(34, 197, 94, 0.15)',
   },
   doneTitle: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
 });

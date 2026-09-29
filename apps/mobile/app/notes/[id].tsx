@@ -9,16 +9,17 @@ import {
   GlassChip,
   GlassSurface,
   SubjectBadge,
-  tokens,
   useTheme,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { relativeTime } from '@studentos/ui-components';
 import { useNotes } from '../../lib/notesStore';
 
 export default function NoteReader() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const { id } = useLocalSearchParams<{ id: string }>();
   const { get, remove, togglePin } = useNotes();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -132,10 +133,10 @@ export default function NoteReader() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   screen: {
     flex: 1,
-    paddingHorizontal: tokens.space[5],
+    paddingHorizontal: t.space[5],
   },
   topRow: {
     flexDirection: 'row',
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   },
   topActions: {
     flexDirection: 'row',
-    gap: tokens.space[2],
+    gap: t.space[2],
   },
   iconButton: {
     width: 40,
@@ -153,36 +154,36 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   body: {
-    gap: tokens.space[3],
-    paddingVertical: tokens.space[5],
-    paddingBottom: tokens.space[10],
+    gap: t.space[3],
+    paddingVertical: t.space[5],
+    paddingBottom: t.space[10],
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[2],
+    gap: t.space[2],
   },
   meta: {
-    fontSize: tokens.font.label.size,
-    color: tokens.text.secondary,
+    fontSize: t.font.label.size,
+    color: t.text.secondary,
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
   conceptChip: {
     alignSelf: 'flex-start',
   },
   content: {
-    fontSize: tokens.font.body.size * 1.15,
-    lineHeight: tokens.font.body.size * 1.7,
-    color: tokens.text.primary,
-    opacity: tokens.font.body.opacity,
+    fontSize: t.font.body.size * 1.15,
+    lineHeight: t.font.body.size * 1.7,
+    color: t.text.primary,
+    opacity: t.font.body.opacity,
   },
   contentPlaceholder: {
-    fontSize: tokens.font.body.size,
-    color: tokens.text.tertiary,
+    fontSize: t.font.body.size,
+    color: t.text.tertiary,
     fontStyle: 'italic',
   },
 });

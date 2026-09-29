@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import type { View} from 'react-native';
 import { Text, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import { tokens, type SubjectKey } from '@studentos/design-tokens';
+import type { SubjectKey } from '@studentos/design-tokens';
 import { withAlpha } from '../utils/color';
 import { useTheme } from '../providers/ThemeProvider';
 
@@ -34,7 +34,7 @@ export const GlassChip = forwardRef<View, GlassChipProps>(
     { label, selected = false, subject, onPress, disabled = false, icon, trailingIcon, style, testID },
     ref
   ) => {
-    const { accentStart } = useTheme();
+    const { accentStart, tokens } = useTheme();
     // Accent and subject hues are 6-digit hex; the fill is a 30% wash of the same hue.
     const hue = subject ? tokens.subject[subject] : accentStart;
 

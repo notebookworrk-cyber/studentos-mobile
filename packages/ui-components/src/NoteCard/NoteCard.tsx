@@ -2,7 +2,8 @@ import React, { forwardRef } from 'react';
 import { View, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
 import { SubjectBadge } from '../SubjectBadge';
-import { tokens, type SubjectKey } from '@studentos/design-tokens';
+import type { SubjectKey } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import type { Note } from '@studentos/shared-types';
 
 export interface NoteCardProps {
@@ -35,6 +36,7 @@ export function relativeTime(iso: string): string {
 
 export const NoteCard = forwardRef<View, NoteCardProps>(
   ({ note, maxLines = 3, onPress, onLongPress, style, testID }, ref) => {
+  const { tokens } = useTheme();
     return (
       <GlassSurface
         ref={ref}

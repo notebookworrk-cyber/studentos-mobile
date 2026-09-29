@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Bold, Hash, Italic, List, X } from 'lucide-react-native';
 import type { NoteKind, SubjectKey } from '@studentos/shared-types';
-import { GlassButton, GlassChip, GlassSurface, SegmentedControl, tokens } from '@studentos/ui-components';
+import { GlassButton, GlassChip, GlassSurface, SegmentedControl, useTheme } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { useNotes } from '../../lib/notesStore';
 
 const KIND_OPTIONS = [
@@ -17,6 +18,8 @@ type ToolbarAction = 'bold' | 'italic' | 'list' | 'heading';
 
 export default function NoteEditor() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { get, create, update } = useNotes();
@@ -152,10 +155,10 @@ export default function NoteEditor() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   screen: {
     flex: 1,
-    paddingHorizontal: tokens.space[5],
+    paddingHorizontal: t.space[5],
   },
   topRow: {
     flexDirection: 'row',
@@ -163,9 +166,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   heading: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
   iconButton: {
     width: 36,
@@ -174,44 +177,44 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   form: {
-    gap: tokens.space[3],
-    paddingVertical: tokens.space[4],
-    paddingBottom: tokens.space[8],
+    gap: t.space[3],
+    paddingVertical: t.space[4],
+    paddingBottom: t.space[8],
   },
   titleInput: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
-    paddingVertical: tokens.space[2],
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
+    paddingVertical: t.space[2],
   },
   label: {
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.tertiary,
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.tertiary,
     textTransform: 'uppercase',
-    marginTop: tokens.space[2],
+    marginTop: t.space[2],
   },
   chipRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tokens.space[2],
+    gap: t.space[2],
   },
   bodyInput: {
     minHeight: 180,
-    fontSize: tokens.font.body.size,
-    lineHeight: tokens.font.body.size * 1.6,
-    color: tokens.text.primary,
-    opacity: tokens.font.body.opacity,
-    backgroundColor: tokens.glass.fill,
+    fontSize: t.font.body.size,
+    lineHeight: t.font.body.size * 1.6,
+    color: t.text.primary,
+    opacity: t.font.body.opacity,
+    backgroundColor: t.glass.fill,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: tokens.glass.border,
-    borderRadius: tokens.radius.md,
-    padding: tokens.space[4],
-    marginTop: tokens.space[2],
+    borderColor: t.glass.border,
+    borderRadius: t.radius.md,
+    padding: t.space[4],
+    marginTop: t.space[2],
   },
   toolbar: {
     flexDirection: 'row',
-    gap: tokens.space[2],
+    gap: t.space[2],
   },
   toolButton: {
     width: 40,
@@ -221,7 +224,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: tokens.glass.border,
-    paddingTop: tokens.space[4],
+    borderTopColor: t.glass.border,
+    paddingTop: t.space[4],
   },
 });

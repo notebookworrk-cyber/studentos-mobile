@@ -8,9 +8,10 @@ import {
   SegmentedControl,
   StatRow,
   EmptyState,
-  tokens,
+  useTheme,
   type SubjectKey,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 
 const SUBJECTS: SubjectKey[] = ['math', 'physics', 'chemistry', 'biology', 'english', 'history'];
 const SUBJECT_LABEL: Record<SubjectKey, string> = {
@@ -24,6 +25,8 @@ const SUBJECT_LABEL: Record<SubjectKey, string> = {
 
 export default function StudyScreen() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
 
   return (
     <ScrollView
@@ -69,25 +72,25 @@ export default function StudyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[5],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[5],
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
-  card: { gap: tokens.space[4] },
+  card: { gap: t.space[4] },
   cardTitle: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
-  masteryRow: { gap: tokens.space[2] },
+  masteryRow: { gap: t.space[2] },
   masteryLabel: { flexDirection: 'row' },
   bar: { width: '100%' },
-  empty: { paddingVertical: tokens.space[6] },
+  empty: { paddingVertical: t.space[6] },
 });

@@ -8,8 +8,9 @@ import {
   GlassSurface,
   NoteCard,
   SegmentedControl,
-  tokens,
+  useTheme,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { useNotes } from '../../lib/notesStore';
 
 type ViewMode = 'list' | 'grid';
@@ -28,6 +29,8 @@ const SORT_OPTIONS = [
 
 export default function NotesScreen() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const router = useRouter();
   const { notes, ready } = useNotes();
 
@@ -136,21 +139,21 @@ export default function NotesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   screen: {
     flex: 1,
-    paddingHorizontal: tokens.space[5],
+    paddingHorizontal: t.space[5],
   },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: tokens.space[4],
+    gap: t.space[4],
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
   segmented: {
     flexShrink: 1,
@@ -158,46 +161,46 @@ const styles = StyleSheet.create({
   search: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: tokens.space[3],
-    paddingHorizontal: tokens.space[4],
+    gap: t.space[3],
+    paddingHorizontal: t.space[4],
     height: 44,
-    borderRadius: tokens.radius.md,
+    borderRadius: t.radius.md,
   },
   searchInput: {
     flex: 1,
-    color: tokens.text.primary,
-    fontSize: tokens.font.body.size,
+    color: t.text.primary,
+    fontSize: t.font.body.size,
     padding: 0,
   },
   sortRow: {
     alignSelf: 'flex-start',
   },
   list: {
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[3],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[3],
   },
   column: {
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   gridCard: {
     width: '48%',
   },
   empty: {
-    paddingVertical: tokens.space[6],
+    paddingVertical: t.space[6],
   },
   hint: {
-    fontSize: tokens.font.body.size,
-    color: tokens.text.secondary,
-    paddingVertical: tokens.space[4],
+    fontSize: t.font.body.size,
+    color: t.text.secondary,
+    paddingVertical: t.space[4],
   },
   fab: {
     position: 'absolute',
-    right: tokens.space[5],
+    right: t.space[5],
     width: 56,
     height: 56,
     alignItems: 'center',

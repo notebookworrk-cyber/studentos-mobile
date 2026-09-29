@@ -11,7 +11,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { Rect, Svg } from 'react-native-svg';
-import { GlassSurface, tokens, useTheme } from '@studentos/ui-components';
+import { GlassSurface, useTheme } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 
 const HOLD_MS = 2000;
 const INSET = 4;
@@ -41,7 +42,8 @@ function useClock(): { time: string; date: string } {
  * The ring follows the rounded-rect path (SVG rect dash), not a circle overlay.
  */
 export function TimeCard() {
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const router = useRouter();
   const { time, date } = useClock();
 
@@ -132,33 +134,33 @@ export function TimeCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   card: {
-    paddingVertical: tokens.space[8],
-    paddingHorizontal: tokens.space[6],
+    paddingVertical: t.space[8],
+    paddingHorizontal: t.space[6],
     overflow: 'hidden',
   },
   press: {
     alignItems: 'center',
     justifyContent: 'center',
-    gap: tokens.space[1],
+    gap: t.space[1],
   },
   time: {
-    fontSize: tokens.font.numeral.size,
-    fontWeight: tokens.font.numeral.weight,
+    fontSize: t.font.numeral.size,
+    fontWeight: t.font.numeral.weight,
     fontVariant: ['tabular-nums'],
-    color: tokens.text.primary,
+    color: t.text.primary,
   },
   date: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.secondary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.secondary,
   },
   hint: {
-    marginTop: tokens.space[3],
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.tertiary,
+    marginTop: t.space[3],
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.tertiary,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },

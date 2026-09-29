@@ -1,7 +1,8 @@
 import { ScrollView, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bot, FileText, Calculator, Beaker } from 'lucide-react-native';
-import { GlassButton, GlassCard, EmptyState, GlassSurface, tokens, useTheme } from '@studentos/ui-components';
+import { GlassButton, GlassCard, EmptyState, GlassSurface, useTheme } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 
 const QUICK_ACTIONS = [
   { key: 'quiz', label: 'Quiz me', icon: Bot },
@@ -12,7 +13,8 @@ const QUICK_ACTIONS = [
 
 export default function AiHubScreen() {
   const insets = useSafeAreaInsets();
-  const { accentEnd } = useTheme();
+  const { accentEnd, tokens } = useTheme();
+  const styles = makeStyles(tokens);
 
   return (
     <ScrollView
@@ -49,44 +51,44 @@ export default function AiHubScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[6],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[6],
   },
   title: {
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    color: t.text.primary,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: tokens.space[3],
+    gap: t.space[3],
   },
   action: {
     width: '47%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: tokens.space[5],
-    gap: tokens.space[3],
+    paddingVertical: t.space[5],
+    gap: t.space[3],
   },
   actionLabel: {
-    fontSize: tokens.font.label.size,
-    fontWeight: tokens.font.label.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.label.size,
+    fontWeight: t.font.label.weight,
+    color: t.text.primary,
   },
-  card: { gap: tokens.space[3] },
+  card: { gap: t.space[3] },
   cardTitle: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
   cardBody: {
-    fontSize: tokens.font.body.size,
-    lineHeight: tokens.font.body.size * 1.5,
-    color: tokens.text.secondary,
+    fontSize: t.font.body.size,
+    lineHeight: t.font.body.size * 1.5,
+    color: t.text.secondary,
   },
-  empty: { paddingVertical: tokens.space[6] },
+  empty: { paddingVertical: t.space[6] },
 });

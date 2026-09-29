@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { View, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import type { LucideIcon } from 'lucide-react-native';
 
 export interface StatRowProps {
@@ -25,6 +25,7 @@ export interface StatRowProps {
 
 export const StatRow = forwardRef<View, StatRowProps>(
   ({ label, value, unit, icon: Icon, trend, trendLabel, tint, style, testID }, ref) => {
+    const { tokens } = useTheme();
     const trendColor =
       trend === 'up' ? tokens.accent.success : trend === 'down' ? tokens.accent.error : tokens.text.tertiary;
 

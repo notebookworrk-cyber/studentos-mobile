@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { tokens } from '@studentos/design-tokens';
 import { useTheme } from '../providers/ThemeProvider';
 
 export interface RingSegment {
@@ -42,7 +41,7 @@ export const RingProgress = ({
   accessibilityLabel,
   testID,
 }: RingProgressProps) => {
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
   const r = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * r;
   const gap = tokens.space[1];

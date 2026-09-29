@@ -3,7 +3,7 @@ import { Modal, View, Text, Pressable, ScrollView, StyleSheet, type StyleProp, t
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, Easing } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import { X } from 'lucide-react-native';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import { shadowStyle } from '../utils/shadows';
 
 export interface BottomSheetProps {
@@ -29,6 +29,7 @@ export const BottomSheet = ({
   style,
   testID,
 }: BottomSheetProps) => {
+  const { tokens } = useTheme();
   const progress = useSharedValue(0);
 
   useEffect(() => {

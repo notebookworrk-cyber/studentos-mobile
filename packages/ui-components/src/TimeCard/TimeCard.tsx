@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
 import { View, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
-import { tokens } from '@studentos/design-tokens';
 import { withAlpha } from '../utils/color';
 import { useTheme } from '../providers/ThemeProvider';
 
@@ -22,7 +21,7 @@ export interface TimeCardProps {
 
 export const TimeCard = forwardRef<View, TimeCardProps>(
   ({ label, subtitle, tint, active = false, onPress, disabled, style, testID }, ref) => {
-    const { accentStart } = useTheme();
+    const { accentStart, tokens } = useTheme();
     const hue = tint ?? accentStart;
     return (
       <GlassSurface

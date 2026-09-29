@@ -4,6 +4,10 @@
 /** Non-empty gradient stops: expo-linear-gradient requires [string, string, ...]. */
 type Stops = [string, string, ...string[]];
 
+export type ThemeScheme = 'light' | 'dark';
+
+// No `as const`: resolveTokens() returns scheme-specific strings for the same
+// shape, so the inferred types must be plain `string`, not string literals.
 export const tokens = {
   // ============================================================================
   // BACKGROUND
@@ -67,10 +71,10 @@ export const tokens = {
       primary: { fill: 'rgba(255,255,255,0.08)', blur: 20 },
 
       // Elevated elements - FABs, modals, bottom sheets
-      elevated: { fill: 'rgba(255,255,255,0.12)', blur: 24, shadow: 'elevated' },
+      elevated: { fill: 'rgba(255,255,255,0.12)', blur: 24, shadow: 'elevated' as const },
 
       // Floating elements
-      floating: { fill: 'rgba(255,255,255,0.10)', blur: 24, shadow: 'floating' },
+      floating: { fill: 'rgba(255,255,255,0.10)', blur: 24, shadow: 'floating' as const },
 
       // Interactive surfaces - buttons, chips, inputs
       interactive: { fill: 'rgba(255,255,255,0.14)', blur: 20 },
@@ -79,7 +83,7 @@ export const tokens = {
       selected: { fill: 'rgba(255,255,255,0.12)', blur: 20, tint: 'accent', tintOpacity: 0.12 },
 
       // Modal - maximum blur
-      modal: { fill: 'rgba(255,255,255,0.14)', blur: 30, shadow: 'modal' },
+      modal: { fill: 'rgba(255,255,255,0.14)', blur: 30, shadow: 'modal' as const },
 
       // Navigation bar
       navigation: { fill: 'rgba(255,255,255,0.10)', blur: 24 },
@@ -227,9 +231,9 @@ export const tokens = {
   blurBudget: {
     maxConcurrentLayers: 3,
   },
-} as const;
+};
 
-// Type inference
+/** Type inference */
 export type Tokens = typeof tokens;
 export type GlassTier = keyof typeof tokens.glass.tiers;
 export type SubjectKey = keyof typeof tokens.subject;
@@ -240,3 +244,64 @@ export type SpaceToken = keyof typeof tokens.space;
 export type RadiusToken = keyof typeof tokens.radius;
 export type ShadowToken = keyof typeof tokens.shadow;
 export type ZIndexToken = keyof typeof tokens.zIndex;
+
+/**
+ * Light scheme (spec 1.2 / 1.13): warm off-white wallpaper, dark text, milkier
+ * glass - spec 2 "light mode opacity is higher so text stays legible against
+ * bright wallpapers". Theme-invariant tokens (space, radius, font, motion,
+ * blur, shadow, subject) are shared with dark.
+ */
+const light: Tokens = {
+  ...tokens,
+  background: {
+    base: 'linear-gradient(135deg, #f7f6f3 0%, #f1f0ec 50%, #e8e7e2 100%)',
+    stops: ['#f7f6f3', '#f1f0ec', '#e8e7e2'],
+    ambientGlow: 'rgba(91, 110, 245, 0.10)',
+  },
+  glass: {
+    ...tokens.glass,
+    fill: 'rgba(255, 255, 255, 0.55)',
+    fillElevated: 'rgba(255, 255, 255, 0.65)',
+    fillInteractive: 'rgba(255, 255, 255, 0.40)',
+    border: 'rgba(23, 22, 27, 0.10)',
+    // White stays the highlight hue on light glass, per spec 2 top inner
+    // highlight - raised here so it reads against a 55-85% white fill.
+    borderTopHighlight: 'rgba(255, 255, 255, 0.80)',
+    tiers: {
+      background: { fill: 'rgba(255,255,255,0.06)', blur: 0 },
+      primary: { fill: 'rgba(255,255,255,0.55)', blur: 20 },
+      elevated: { fill: 'rgba(255,255,255,0.65)', blur: 24, shadow: 'elevated' as const },
+      floating: { fill: 'rgba(255,255,255,0.75)', blur: 24, shadow: 'floating' as const },
+      interactive: { fill: 'rgba(255,255,255,0.40)', blur: 20 },
+      selected: { fill: 'rgba(255,255,255,0.70)', blur: 20, tint: 'accent', tintOpacity: 0.12 },
+      modal: { fill: 'rgba(255,255,255,0.85)', blur: 30, shadow: 'modal' as const },
+      navigation: { fill: 'rgba(255,255,255,0.80)', blur: 24 },
+    },
+  },
+  accent: {
+    ...tokens.accent,
+    primary: 'linear-gradient(135deg, #5b5bd6 0%, #6a6ae0 100%)',
+    primaryStart: '#5b5bd6',
+    primaryEnd: '#6a6ae0',
+    primarySoft: 'rgba(91, 91, 214, 0.12)',
+    variants: {
+      focus: { start: '#5b5bd6', end: '#6a6ae0' },
+      momentum: { start: '#c8842a', end: '#d99a3d' },
+      growth: { start: '#2f8f5b', end: '#4fae7c' },
+    },
+    success: '#2f8f5b',
+    error: '#d14343',
+    warning: '#c8842a',
+  },
+  text: {
+    primary: 'rgba(23, 22, 27, 1)',
+    secondary: 'rgba(92, 90, 99, 1)',
+    tertiary: 'rgba(139, 136, 145, 1)',
+    onAccent: '#ffffff',
+  },
+};
+
+/** Tokens for a color scheme. `dark` is the exported `tokens` object itself. */
+export function resolveTokens(scheme: ThemeScheme): Tokens {
+  return scheme === 'light' ? light : tokens;
+}

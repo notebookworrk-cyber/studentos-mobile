@@ -2,7 +2,7 @@ import React from 'react';
 import { Modal, View, Text, StyleSheet } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { GlassButton } from '../GlassButton';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import { shadowStyle } from '../utils/shadows';
 
 export interface ConfirmationModalProps {
@@ -29,6 +29,7 @@ export const ConfirmationModal = ({
   onCancel,
   testID,
 }: ConfirmationModalProps) => {
+  const { tokens } = useTheme();
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel} statusBarTranslucent>
       <View

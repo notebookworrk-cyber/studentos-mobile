@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
 import { View, Text, ActivityIndicator, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
-import { tokens } from '@studentos/design-tokens';
 import { useTheme } from '../providers/ThemeProvider';
 import type { LucideIcon } from 'lucide-react-native';
 
@@ -18,7 +17,7 @@ export interface LoadingStateProps {
 
 export const LoadingState = forwardRef<View, LoadingStateProps>(
   ({ message, icon: Icon, inCard = true, style, testID }, ref) => {
-    const { accentStart } = useTheme();
+    const { accentStart, tokens } = useTheme();
     const body = (
       <View
         style={{ alignItems: 'center', justifyContent: 'center', gap: tokens.space[3], padding: tokens.space[6] }}

@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { View, Text, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface SegmentedOption {
   label: string;
@@ -20,6 +20,7 @@ export interface SegmentedControlProps {
 
 export const SegmentedControl = forwardRef<View, SegmentedControlProps>(
   ({ options, value, onChange, disabled = false, style, testID }, ref) => {
+    const { tokens } = useTheme();
     return (
       <View
         ref={ref}

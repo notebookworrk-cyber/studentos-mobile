@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
+import { tokens as darkTokens, resolveTokens } from '../dist/tokens.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -101,4 +102,22 @@ test('design tokens structure', () => {
   assert.equal(tokens.blurBudget.maxConcurrentLayers, 3);
 
   console.log('✅ All design token tests passed');
+});
+
+test('resolveTokens dark returns the canonical dark tokens object', () => {
+  assert.equal(resolveTokens('dark'), darkTokens);
+});
+
+test('resolveTokens light swaps the palette but keeps invariant tokens', () => {
+  const light = resolveTokens('light');
+  assert.equal(light.text.primary, 'rgba(23, 22, 27, 1)');
+  assert.equal(light.background.stops[0], '#f7f6f3');
+  assert.equal(light.accent.primaryStart, '#5b5bd6');
+  assert.equal(light.accent.error, '#d14343');
+  assert.notEqual(light.glass.fill, darkTokens.glass.fill);
+  assert.equal(light.glass.tiers.elevated.shadow, 'elevated');
+  assert.equal(light.space, darkTokens.space);
+  assert.equal(light.radius, darkTokens.radius);
+  assert.equal(light.subject.biology, darkTokens.subject.biology);
+  assert.equal(light.font, darkTokens.font);
 });

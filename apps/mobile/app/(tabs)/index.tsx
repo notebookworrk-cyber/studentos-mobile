@@ -9,9 +9,10 @@ import {
   GlassButton,
   StatRow,
   EmptyState,
-  tokens,
+  useTheme,
   type SubjectKey,
 } from '@studentos/ui-components';
+import type { Tokens } from '@studentos/design-tokens';
 import { TimeCard } from '../../components/TimeCard';
 import { useProfile } from '../../lib/profileStore';
 
@@ -31,6 +32,8 @@ function greetingFor(hour: number, name: string): string {
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const { tokens } = useTheme();
+  const styles = makeStyles(tokens);
   const router = useRouter();
   const { profile } = useProfile();
   const shownSubjects = profile.subjects.length > 0 ? profile.subjects : SUBJECTS;
@@ -93,11 +96,11 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (t: Tokens) => StyleSheet.create({
   content: {
-    paddingHorizontal: tokens.space[5],
-    paddingBottom: tokens.space[10] * 2,
-    gap: tokens.space[6],
+    paddingHorizontal: t.space[5],
+    paddingBottom: t.space[10] * 2,
+    gap: t.space[6],
   },
   header: {
     flexDirection: 'row',
@@ -107,25 +110,25 @@ const styles = StyleSheet.create({
   iconButton: {
     width: 44,
     height: 44,
-    marginLeft: tokens.space[4],
+    marginLeft: t.space[4],
     alignItems: 'center',
     justifyContent: 'center',
   },
   hello: {
     flex: 1,
     flexShrink: 1,
-    fontSize: tokens.font.display.size,
-    fontWeight: tokens.font.display.weight,
-    lineHeight: tokens.font.display.size * 1.25,
-    color: tokens.text.primary,
+    fontSize: t.font.display.size,
+    fontWeight: t.font.display.weight,
+    lineHeight: t.font.display.size * 1.25,
+    color: t.text.primary,
   },
-  section: { gap: tokens.space[3] },
+  section: { gap: t.space[3] },
   sectionTitle: {
-    fontSize: tokens.font.title.size,
-    fontWeight: tokens.font.title.weight,
-    color: tokens.text.primary,
+    fontSize: t.font.title.size,
+    fontWeight: t.font.title.weight,
+    color: t.text.primary,
   },
-  card: { gap: tokens.space[4] },
-  empty: { paddingVertical: tokens.space[6] },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space[2] },
+  card: { gap: t.space[4] },
+  empty: { paddingVertical: t.space[6] },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space[2] },
 });

@@ -41,7 +41,7 @@ export const ProgressBar = ({
   style,
   testID,
 }: ProgressBarProps) => {
-  const { accentStart } = useTheme();
+  const { accentStart, tokens } = useTheme();
   const clampedProgress = Math.max(0, Math.min(1, progress));
   const progressValue = new Animated.Value(0);
 
