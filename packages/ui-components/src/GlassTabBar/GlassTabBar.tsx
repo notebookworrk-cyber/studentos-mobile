@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { GlassSurface } from '../GlassSurface';
 import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 import { Home, Calendar, Bot, BookOpen, FileText, type LucideIcon } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 
@@ -47,6 +48,7 @@ export const GlassTabBar = ({
   style,
   testID,
 }: GlassTabBarProps) => {
+  const { accentStart } = useTheme();
   // Width of one tab, and where the pill should sit. Both start unmeasured.
   const tabWidth = useSharedValue(0);
   const indicatorX = useSharedValue(0);
@@ -109,7 +111,7 @@ export const GlassTabBar = ({
               top: tokens.space[2],
               bottom: tokens.space[2],
               borderRadius: tokens.radius.pill,
-              backgroundColor: tokens.accent.primaryStart,
+              backgroundColor: accentStart,
               opacity: tabWidth.value > 0 ? 1 : 0,
             },
             indicatorStyle,

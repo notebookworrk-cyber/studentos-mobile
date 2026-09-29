@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Easing, StyleSheet, Animated, type ViewStyle, type StyleProp } from 'react-native';
 import { tokens, type SubjectKey } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface ProgressBarProps {
   /** Progress value 0-1 */
@@ -40,6 +41,7 @@ export const ProgressBar = ({
   style,
   testID,
 }: ProgressBarProps) => {
+  const { accentStart } = useTheme();
   const clampedProgress = Math.max(0, Math.min(1, progress));
   const progressValue = new Animated.Value(0);
 
@@ -54,7 +56,7 @@ export const ProgressBar = ({
     progressValue.setValue(clampedProgress);
   }
 
-  const color = tintColor || (subject ? tokens.subject[subject] : tokens.accent.primary);
+  const color = tintColor || (subject ? tokens.subject[subject] : accentStart);
 
   const animatedWidth = progressValue.interpolate({
     inputRange: [0, 1],

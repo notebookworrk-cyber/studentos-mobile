@@ -16,6 +16,9 @@ export interface ThemeContextValue {
   setGlassIntensity: (intensity: GlassIntensity) => void;
   accent: AccentVariant;
   setAccent: (accent: AccentVariant) => void;
+  /** Gradient endpoints of the chosen accent, for solid fills and tints */
+  accentStart: string;
+  accentEnd: string;
   tokens: Tokens;
 }
 
@@ -49,6 +52,7 @@ export const ThemeProvider = ({
 
   // The glass design system is dark-only, so an unreported system scheme falls back to dark.
   const effectiveScheme = mode === 'system' ? (resolvedColorScheme ?? 'dark') : mode;
+  const variant = tokens.accent.variants[accent];
 
   const value = {
     mode,
@@ -58,6 +62,8 @@ export const ThemeProvider = ({
     setGlassIntensity,
     accent,
     setAccent,
+    accentStart: variant.start,
+    accentEnd: variant.end,
     tokens,
   };
 

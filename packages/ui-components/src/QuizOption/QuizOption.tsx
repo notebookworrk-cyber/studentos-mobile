@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { View, Text, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { tokens } from '@studentos/design-tokens';
 import { withAlpha } from '../utils/color';
+import { useTheme } from '../providers/ThemeProvider';
 import type { AnswerOutcome } from '@studentos/shared-types';
 
 export type OptionState = 'unanswered' | 'selected' | 'correct' | 'incorrect' | 'revealed';
@@ -28,6 +29,7 @@ export function stateForOutcome(outcome: AnswerOutcome, selected: boolean): Opti
 
 export const QuizOption = forwardRef<View, QuizOptionProps>(
   ({ label, optionKey, state = 'unanswered', disabled = false, onPress, style, testID }, ref) => {
+    const { accentStart } = useTheme();
     const isCorrect = state === 'correct';
     const isIncorrect = state === 'incorrect';
     const isDimmed = state === 'revealed' || state === 'unanswered';
@@ -37,7 +39,7 @@ export const QuizOption = forwardRef<View, QuizOptionProps>(
       : isIncorrect
         ? tokens.accent.error
         : state === 'selected'
-          ? tokens.accent.primaryStart
+          ? accentStart
           : tokens.glass.border;
 
     const backgroundColor = isCorrect
@@ -45,7 +47,7 @@ export const QuizOption = forwardRef<View, QuizOptionProps>(
       : isIncorrect
         ? withAlpha(tokens.accent.error, 0.12)
         : state === 'selected'
-          ? withAlpha(tokens.accent.primaryStart, 0.12)
+          ? withAlpha(accentStart, 0.12)
           : tokens.glass.fill;
 
     return (

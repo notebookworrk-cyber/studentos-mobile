@@ -6,6 +6,7 @@ import Animated from 'react-native-reanimated';
 import { tokens } from '@studentos/design-tokens';
 import type { LucideIcon } from 'lucide-react-native';
 import { shadowStyle } from '../utils/shadows';
+import { useTheme } from '../providers/ThemeProvider';
 
 // Reanimated 4 returns a branded style handle that only animated components accept.
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -82,6 +83,7 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
     ref
   ) => {
     const sizeConfig = SIZE_CONFIG[size];
+    const { accentStart } = useTheme();
     const variantConfig = VARIANT_STYLES[variant];
     const isDisabled = disabled || loading;
     const pressScale = useSharedValue(1);
@@ -98,7 +100,7 @@ export const GlassButton = forwardRef<View, GlassButtonProps>(
       alignItems: 'center',
       gap: sizeConfig.gap,
       borderRadius: tokens.radius.md,
-      backgroundColor: variantConfig.fill,
+      backgroundColor: variant === 'primary' ? accentStart : variantConfig.fill,
       ...(variant === 'primary' || variant === 'danger'
         ? shadowStyle('elevated')
         : {

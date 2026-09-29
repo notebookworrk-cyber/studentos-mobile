@@ -113,6 +113,15 @@ export const tokens = {
     // ~12% accent wash for selected surfaces
     primarySoft: 'rgba(91, 110, 245, 0.12)',
 
+    // Accent choices from Settings (spec 10.3). Focus is the default indigo;
+    // momentum and growth are the two selectable alternatives - urgent/coral is
+    // deliberately absent so the error colour can never be adopted as a theme.
+    variants: {
+      focus: { start: '#5b6ef5', end: '#7c6ff0' },
+      momentum: { start: '#7c6ff0', end: '#a855f7' },
+      growth: { start: '#10b981', end: '#22c55e' },
+    },
+
     // Semantic colors - used only in toasts/confirmations
     success: '#22c55e',   // Green
     error: '#ef4444',     // Red/coral

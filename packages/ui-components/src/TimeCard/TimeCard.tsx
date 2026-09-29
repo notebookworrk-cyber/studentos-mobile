@@ -3,6 +3,7 @@ import { View, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { GlassSurface } from '../GlassSurface';
 import { tokens } from '@studentos/design-tokens';
 import { withAlpha } from '../utils/color';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface TimeCardProps {
   /** Time range label, e.g. "09:30 - 10:15" */
@@ -20,13 +21,15 @@ export interface TimeCardProps {
 }
 
 export const TimeCard = forwardRef<View, TimeCardProps>(
-  ({ label, subtitle, tint = tokens.accent.primaryStart, active = false, onPress, disabled, style, testID }, ref) => {
+  ({ label, subtitle, tint, active = false, onPress, disabled, style, testID }, ref) => {
+    const { accentStart } = useTheme();
+    const hue = tint ?? accentStart;
     return (
       <GlassSurface
         ref={ref}
         tier={active ? 'selected' : 'primary'}
         selected={active}
-        selectedTint={withAlpha(tint, 0.12)}
+        selectedTint={withAlpha(hue, 0.12)}
         borderRadius={tokens.radius.md}
         onPress={onPress}
         accessibilityState={{ selected: active, disabled: !!disabled }}
@@ -43,7 +46,7 @@ export const TimeCard = forwardRef<View, TimeCardProps>(
         ]}
       >
         {/* Leading accent bar marks the subject hue at a glance */}
-        <View style={{ width: 3, alignSelf: 'stretch', borderRadius: 2, backgroundColor: tint }} />
+        <View style={{ width: 3, alignSelf: 'stretch', borderRadius: 2, backgroundColor: hue }} />
 
         <View style={{ flex: 1 }}>
           <Text
@@ -70,7 +73,7 @@ export const TimeCard = forwardRef<View, TimeCardProps>(
               width: 8,
               height: 8,
               borderRadius: 4,
-              backgroundColor: tint,
+              backgroundColor: hue,
             }}
           />
         )}

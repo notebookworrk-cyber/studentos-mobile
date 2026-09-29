@@ -9,6 +9,9 @@ import {
   SegmentedControl,
   useTheme,
   tokens,
+  type AccentVariant,
+  type GlassIntensity,
+  type ThemeMode,
 } from '@studentos/ui-components';
 import { useProfile } from '../lib/profileStore';
 
@@ -21,8 +24,26 @@ const ROWS = [
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent } = useTheme();
+  const { mode, setMode, glassIntensity, setGlassIntensity, accent, setAccent, accentStart } = useTheme();
   const { profile, update } = useProfile();
+
+  // Theme state lives in ThemeProvider for rendering and in the profile for
+  // surviving a restart, so every setter writes both.
+  const applyMode = (value: string) => {
+    const next = value as ThemeMode;
+    setMode(next);
+    update({ mode: next });
+  };
+  const applyIntensity = (value: string) => {
+    const next = value as GlassIntensity;
+    setGlassIntensity(next);
+    update({ glassIntensity: next });
+  };
+  const applyAccent = (value: string) => {
+    const next = value as AccentVariant;
+    setAccent(next);
+    update({ accent: next });
+  };
 
   return (
     <ScrollView
@@ -51,7 +72,7 @@ export default function SettingsScreen() {
               { label: 'System', value: 'system' },
             ]}
             value={mode}
-            onChange={(v) => setMode(v as typeof mode)}
+            onChange={applyMode}
           />
         </Setting>
 
@@ -63,7 +84,7 @@ export default function SettingsScreen() {
               { label: 'Bold', value: 'bold' },
             ]}
             value={glassIntensity}
-            onChange={(v) => setGlassIntensity(v as typeof glassIntensity)}
+            onChange={applyIntensity}
           />
         </Setting>
 
@@ -75,7 +96,7 @@ export default function SettingsScreen() {
               { label: 'Growth', value: 'growth' },
             ]}
             value={accent}
-            onChange={(v) => setAccent(v as typeof accent)}
+            onChange={applyAccent}
           />
         </Setting>
       </GlassCard>
@@ -92,7 +113,7 @@ export default function SettingsScreen() {
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
                   accessibilityLabel={`${preset.name} wallpaper`}
-                  style={[styles.swatch, selected && styles.swatchSelected]}
+                  style={[styles.swatch, selected && { borderColor: accentStart }]}
                 >
                   <LinearGradient
                     colors={preset.stops}
@@ -211,9 +232,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
     overflow: 'hidden',
-  },
-  swatchSelected: {
-    borderColor: tokens.accent.primaryStart,
   },
   swatchFill: {
     flex: 1,

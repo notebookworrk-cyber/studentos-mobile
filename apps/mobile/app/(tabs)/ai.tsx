@@ -1,7 +1,7 @@
 import { ScrollView, Text, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bot, FileText, Calculator, Beaker } from 'lucide-react-native';
-import { GlassButton, GlassCard, EmptyState, GlassSurface, tokens } from '@studentos/ui-components';
+import { GlassButton, GlassCard, EmptyState, GlassSurface, tokens, useTheme } from '@studentos/ui-components';
 
 const QUICK_ACTIONS = [
   { key: 'quiz', label: 'Quiz me', icon: Bot },
@@ -12,6 +12,7 @@ const QUICK_ACTIONS = [
 
 export default function AiHubScreen() {
   const insets = useSafeAreaInsets();
+  const { accentEnd } = useTheme();
 
   return (
     <ScrollView
@@ -23,7 +24,7 @@ export default function AiHubScreen() {
       <View style={styles.grid}>
         {QUICK_ACTIONS.map((action) => (
           <GlassSurface key={action.key} tier="elevated" borderRadius={tokens.radius.lg} style={styles.action}>
-            <action.icon size={22} color={tokens.accent.primaryEnd} strokeWidth={2} />
+            <action.icon size={22} color={accentEnd} strokeWidth={2} />
             <Text style={styles.actionLabel}>{action.label}</Text>
           </GlassSurface>
         ))}

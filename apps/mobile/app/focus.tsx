@@ -11,6 +11,7 @@ import {
   SubjectBadge,
   StatRow,
   tokens,
+  useTheme,
   type SubjectKey,
 } from '@studentos/ui-components';
 
@@ -24,6 +25,7 @@ const ACCIDENTAL_EXIT_MS = 5000;
 export default function FocusModeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { accentStart } = useTheme();
 
   const [running, setRunning] = useState(true);
   const [done, setDone] = useState(false);
@@ -135,7 +137,7 @@ export default function FocusModeScreen() {
               style={[
                 styles.dot,
                 {
-                  backgroundColor: i === 0 ? tokens.accent.primaryStart : 'transparent',
+                  backgroundColor: i === 0 ? accentStart : 'transparent',
                   borderWidth: i === 0 ? 0 : 1.5,
                   borderColor: tokens.glass.border,
                 },

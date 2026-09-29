@@ -10,6 +10,7 @@ import {
   GlassSurface,
   SubjectBadge,
   tokens,
+  useTheme,
 } from '@studentos/ui-components';
 import { relativeTime } from '@studentos/ui-components';
 import { useNotes } from '../../lib/notesStore';
@@ -17,6 +18,7 @@ import { useNotes } from '../../lib/notesStore';
 export default function NoteReader() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { accentStart } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { get, remove, togglePin } = useNotes();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -66,7 +68,7 @@ export default function NoteReader() {
             style={styles.iconButton}
             disableFocusRing
           >
-            <Pin size={18} color={note.pinned ? tokens.accent.primaryStart : tokens.text.primary} />
+            <Pin size={18} color={note.pinned ? accentStart : tokens.text.primary} />
           </GlassSurface>
           <GlassSurface
             tier="floating"

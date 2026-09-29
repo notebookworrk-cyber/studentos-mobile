@@ -2,6 +2,7 @@ import React from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { tokens } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface RingSegment {
   /** 0..1 share of the ring */
@@ -41,6 +42,7 @@ export const RingProgress = ({
   accessibilityLabel,
   testID,
 }: RingProgressProps) => {
+  const { accentStart } = useTheme();
   const r = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * r;
   const gap = tokens.space[1];
@@ -48,7 +50,7 @@ export const RingProgress = ({
 
   const arcs: RingSegment[] = segments?.length
     ? segments
-    : [{ value: clamped, color: tokens.accent.primaryStart }];
+    : [{ value: clamped, color: accentStart }];
 
   // Total gap between segments, so the gaps don't eat into the track.
   const totalGap = arcs.length > 1 ? gap * arcs.length : 0;

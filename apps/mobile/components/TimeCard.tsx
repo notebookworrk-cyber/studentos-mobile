@@ -11,7 +11,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { Rect, Svg } from 'react-native-svg';
-import { GlassSurface, tokens } from '@studentos/ui-components';
+import { GlassSurface, tokens, useTheme } from '@studentos/ui-components';
 
 const HOLD_MS = 2000;
 const INSET = 4;
@@ -41,6 +41,7 @@ function useClock(): { time: string; date: string } {
  * The ring follows the rounded-rect path (SVG rect dash), not a circle overlay.
  */
 export function TimeCard() {
+  const { accentStart } = useTheme();
   const router = useRouter();
   const { time, date } = useClock();
 
@@ -103,7 +104,7 @@ export function TimeCard() {
               rx={radius}
               ry={radius}
               fill="none"
-              stroke={tokens.accent.primaryStart}
+              stroke={accentStart}
               strokeWidth={2}
               strokeDasharray={`${perimeter} ${perimeter}`}
               animatedProps={animatedProps}

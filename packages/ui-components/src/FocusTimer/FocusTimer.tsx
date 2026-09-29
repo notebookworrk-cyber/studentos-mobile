@@ -14,6 +14,7 @@ import { GlassButton } from '../GlassButton';
 import { RingProgress } from '../RingProgress';
 import { SubjectBadge } from '../SubjectBadge';
 import { tokens, type SubjectKey } from '@studentos/design-tokens';
+import { useTheme } from '../providers/ThemeProvider';
 
 export interface FocusTimerProps {
   /** Session length in minutes */
@@ -130,7 +131,8 @@ export const FocusTimer = ({
 
   const glowStyle = useAnimatedStyle(() => ({ opacity: glow.value }));
 
-  const hue = subject ? tokens.subject[subject] : tokens.accent.primaryStart;
+  const { accentStart } = useTheme();
+  const hue = subject ? tokens.subject[subject] : accentStart;
   const fillRatio = total === 0 ? 0 : remaining / total;
   const elapsed = 1 - fillRatio;
 

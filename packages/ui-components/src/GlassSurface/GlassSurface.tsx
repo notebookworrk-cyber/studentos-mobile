@@ -4,6 +4,8 @@ import { BlurView } from 'expo-blur';
 import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing, default as Animated } from 'react-native-reanimated';
 import { tokens, type GlassTier } from '@studentos/design-tokens';
 import { shadowStyle } from '../utils/shadows';
+import { getRgbaAlpha, setRgbaAlpha, withAlpha } from '../utils/color';
+import { useTheme } from '../providers/ThemeProvider';
 
 // Reanimated 4 returns a branded style handle that only animated components accept.
 const AnimatedView = Animated.createAnimatedComponent(View);
@@ -70,9 +72,23 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
     ref
   ) => {
     const tierConfig: TierConfig = tokens.glass.tiers[tier];
-    const blur = tierConfig.blur;
+    const { glassIntensity, accentStart } = useTheme();
     const pressScale = useSharedValue(1);
     const focusOpacity = useSharedValue(0);
+
+    // Spec 10.3: the three intensity stops move base opacity by +/-10% and blur
+    // by +/-6px, staying inside the tier's contrast floor.
+    const intensityStep = glassIntensity === 'subtle' ? -1 : glassIntensity === 'bold' ? 1 : 0;
+    const blur = Math.max(0, tierConfig.blur + intensityStep * 6);
+    const baseFill =
+      intensityStep === 0
+        ? tierConfig.fill
+        : (() => {
+            const alpha = getRgbaAlpha(tierConfig.fill);
+            return alpha === null
+              ? tierConfig.fill
+              : setRgbaAlpha(tierConfig.fill, alpha * (1 + intensityStep * 0.1));
+          })();
 
     const surfaceStyle = useMemo<ViewStyle>(
       () => ({
@@ -80,10 +96,10 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
         borderRadius: borderRadius ?? tokens.radius.xl,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: tokens.glass.border,
-        backgroundColor: selected ? selectedTint ?? tokens.accent.primarySoft : tierConfig.fill,
+        backgroundColor: selected ? selectedTint ?? withAlpha(accentStart, 0.12) : baseFill,
         ...shadowStyle(tierConfig.shadow),
       }),
-      [tier, selected, selectedTint, borderRadius]
+      [tier, selected, selectedTint, borderRadius, baseFill, accentStart, tierConfig.shadow]
     );
 
     const animatedStyle = useAnimatedStyle(() => ({

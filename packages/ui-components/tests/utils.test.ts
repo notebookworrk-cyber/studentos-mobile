@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { withAlpha } from '../src/utils/color.ts';
+import { withAlpha, setRgbaAlpha, getRgbaAlpha } from '../src/utils/color.ts';
 import { shadowStyle } from '../src/utils/shadows.ts';
 import { tokens } from '@studentos/design-tokens';
 
@@ -26,4 +26,23 @@ test('shadowStyle approximates elevation from the blur radius', () => {
 
 test('shadowStyle tolerates an undefined key', () => {
   assert.deepEqual(shadowStyle(undefined), {});
+});
+
+test('setRgbaAlpha replaces only the alpha channel', () => {
+  assert.equal(setRgbaAlpha('rgba(255, 255, 255, 0.08)', 0.12), 'rgba(255, 255, 255, 0.12)');
+});
+
+test('setRgbaAlpha clamps out-of-range alphas', () => {
+  assert.equal(setRgbaAlpha('rgba(0, 0, 0, 1)', 2), 'rgba(0, 0, 0, 1)');
+  assert.equal(setRgbaAlpha('rgba(0, 0, 0, 1)', -1), 'rgba(0, 0, 0, 0)');
+});
+
+test('setRgbaAlpha passes non-rgba values through untouched', () => {
+  assert.equal(setRgbaAlpha('#5b6ef5', 0.5), '#5b6ef5');
+  assert.equal(setRgbaAlpha('transparent', 0.5), 'transparent');
+});
+
+test('getRgbaAlpha reads the alpha back out', () => {
+  assert.equal(getRgbaAlpha('rgba(255, 255, 255, 0.08)'), 0.08);
+  assert.equal(getRgbaAlpha('#5b6ef5'), null);
 });
