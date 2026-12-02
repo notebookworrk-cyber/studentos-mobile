@@ -28,12 +28,33 @@ export const tokens = {
   wallpaper: {
     defaultId: 'indigo',
     // Every preset stays dark and low-chroma: glass surfaces sit on top of these
-    // and must keep their contrast floors in all four.
+    // and must keep their contrast floors in all four. `aurora` tints the
+    // luminous glow pools GradientBackground layers over the base gradient.
     presets: [
-      { id: 'indigo', name: 'Indigo', stops: ['#1a1f3d', '#2d2a5e', '#3b3170'] as Stops },
-      { id: 'ocean', name: 'Ocean', stops: ['#0b1d33', '#123a52', '#1a5a72'] as Stops },
-      { id: 'plum', name: 'Plum', stops: ['#1c1024', '#33173f', '#4a2159'] as Stops },
-      { id: 'forest', name: 'Forest', stops: ['#0c1a17', '#123328', '#1a4a37'] as Stops },
+      {
+        id: 'indigo',
+        name: 'Indigo',
+        stops: ['#12173a', '#232060', '#3b3170', '#1a1440'] as Stops,
+        aurora: ['#6d8bff', '#a06bff', '#ff8f6b'],
+      },
+      {
+        id: 'ocean',
+        name: 'Ocean',
+        stops: ['#081830', '#0d3050', '#155e75', '#0a2238'] as Stops,
+        aurora: ['#38bdf8', '#22d3ee', '#67e8f9'],
+      },
+      {
+        id: 'plum',
+        name: 'Plum',
+        stops: ['#170f26', '#33173f', '#5b2a72', '#241238'] as Stops,
+        aurora: ['#c084fc', '#f472b6', '#fb7185'],
+      },
+      {
+        id: 'forest',
+        name: 'Forest',
+        stops: ['#0a1a16', '#113328', '#1d5c40', '#0c241c'] as Stops,
+        aurora: ['#34d399', '#a3e635', '#5eead4'],
+      },
     ],
   },
 
@@ -101,6 +122,42 @@ export const tokens = {
     biology: '#22c55e',     // Green
     english: '#a855f7',     // Purple
     history: '#14b8a6',     // Teal
+  },
+
+  // ============================================================================
+  // PRIORITY COLORS (calendar tasks, recommended study)
+  // ============================================================================
+  priority: {
+    high: '#5b6ef5',   // Accent blue-violet, matches the reference's primary tasks
+    medium: '#10b981', // Emerald
+    low: '#f59e0b',    // Amber
+  },
+
+  // ============================================================================
+  // WEATHER (time card weather mode)
+  // ============================================================================
+  weather: {
+    clearDay: { tint: '#fbbf24', label: 'Clear' },
+    partlyCloudy: { tint: '#93c5fd', label: 'Partly Cloudy' },
+    cloudy: { tint: '#cbd5e1', label: 'Cloudy' },
+    rain: { tint: '#60a5fa', label: 'Rain' },
+    storm: { tint: '#818cf8', label: 'Thunderstorm' },
+    snow: { tint: '#e0f2fe', label: 'Snow' },
+    night: { tint: '#a5b4fc', label: 'Clear Night' },
+  },
+
+  // ============================================================================
+  // FOLDER COLORS (Notes screen colored folders)
+  // ============================================================================
+  folder: {
+    amber: '#fbbf24',
+    rose: '#fb7185',
+    violet: '#a78bfa',
+    emerald: '#34d399',
+    sky: '#38bdf8',
+    fuchsia: '#e879f9',
+    orange: '#fb923c',
+    pink: '#f472b6',
   },
 
   // ============================================================================
@@ -237,6 +294,9 @@ export const tokens = {
 export type Tokens = typeof tokens;
 export type GlassTier = keyof typeof tokens.glass.tiers;
 export type SubjectKey = keyof typeof tokens.subject;
+export type PriorityKey = keyof typeof tokens.priority;
+export type WeatherKey = keyof typeof tokens.weather;
+export type FolderKey = keyof typeof tokens.folder;
 export type AccentKey = keyof typeof tokens.accent;
 export type TextKey = keyof typeof tokens.text;
 export type FontToken = keyof typeof tokens.font;

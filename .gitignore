@@ -1,11 +1,11 @@
-node_modules
-dist
-build
-.expo
-coverage
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+.expo-shared/
 *.log
 .env
 .env.*
-!.env.example
 .DS_Store
 *.tsbuildinfo

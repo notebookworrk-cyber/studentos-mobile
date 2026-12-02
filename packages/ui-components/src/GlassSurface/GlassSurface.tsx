@@ -1,5 +1,5 @@
 import React, { forwardRef, useMemo } from 'react';
-import { View, StyleSheet, Platform, Pressable, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
+import { View, StyleSheet, Platform, Pressable, type AccessibilityState, type AccessibilityRole, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSharedValue, useAnimatedStyle, withSpring, withTiming, Easing, default as Animated } from 'react-native-reanimated';
 import type { GlassTier, Tokens } from '@studentos/design-tokens';
@@ -24,9 +24,14 @@ export interface GlassSurfaceProps {
   onLongPress?: () => void;
   /** Accessibility label */
   accessibilityLabel?: string;
+  /** Accessibility hint */
   accessibilityHint?: string;
   /** Accessibility state (selected/disabled/busy) */
   accessibilityState?: AccessibilityState;
+  /** Accessibility role (button/tab/checkbox...) */
+  accessibilityRole?: AccessibilityRole;
+  /** Layout callback, e.g. to measure the surface for overlays */
+  onLayout?: (event: LayoutChangeEvent) => void;
   /** Test ID */
   testID?: string;
   /** Disable press animation */
@@ -39,6 +44,8 @@ export interface GlassSurfaceProps {
   selectedTint?: string;
   /** Border radius override */
   borderRadius?: number;
+  /** Allow popovers/menus to escape the surface (default 'hidden' for the glass edge) */
+  overflow?: 'hidden' | 'visible';
 }
 
 /** Uniform view of a tier: not every tier declares a shadow, so widen the union. */
@@ -62,12 +69,15 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
   accessibilityLabel,
   accessibilityHint,
   accessibilityState,
+  accessibilityRole,
+  onLayout,
       testID,
       disablePressAnimation = false,
       disableFocusRing = false,
       selected = false,
       selectedTint,
       borderRadius,
+      overflow = 'hidden',
     },
     ref
   ) => {
@@ -92,14 +102,14 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
 
     const surfaceStyle = useMemo<ViewStyle>(
       () => ({
-        overflow: 'hidden',
+        overflow,
         borderRadius: borderRadius ?? tokens.radius.xl,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: tokens.glass.border,
         backgroundColor: selected ? selectedTint ?? withAlpha(accentStart, 0.12) : baseFill,
         ...shadowStyle(tierConfig.shadow),
       }),
-      [tier, selected, selectedTint, borderRadius, baseFill, accentStart, tierConfig.shadow]
+      [overflow, tier, selected, selectedTint, borderRadius, baseFill, accentStart, tierConfig.shadow]
     );
 
     const animatedStyle = useAnimatedStyle(() => ({
@@ -158,7 +168,15 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
 
     if (!onPress) {
       return (
-        <AnimatedView ref={ref} style={[surfaceStyle, animatedStyle, style]} testID={testID} accessibilityLabel={accessibilityLabel} accessibilityHint={accessibilityHint} accessibilityState={accessibilityState}>
+        <AnimatedView
+          ref={ref}
+          onLayout={onLayout}
+          style={[surfaceStyle, animatedStyle, style]}
+          testID={testID}
+          accessibilityLabel={accessibilityLabel}
+          accessibilityHint={accessibilityHint}
+          accessibilityState={accessibilityState}
+        >
           {body()}
         </AnimatedView>
       );
@@ -172,9 +190,11 @@ export const GlassSurface = forwardRef<View, GlassSurfaceProps>(
         onPressOut={handlePressOut}
         onFocus={handleFocus}
         onBlur={handleBlur}
+        onLayout={onLayout}
         accessible
-        accessibilityRole="button"
+        accessibilityRole={accessibilityRole ?? 'button'}
         accessibilityLabel={accessibilityLabel}
+        accessibilityHint={accessibilityHint}
         accessibilityState={accessibilityState}
         testID={testID}
         style={[surfaceStyle, animatedStyle, style]}

@@ -1,9 +1,34 @@
 // Design Tokens
 export { tokens, type Tokens } from '@studentos/design-tokens';
-export type { GlassTier, SubjectKey, AccentKey, TextKey, FontToken, SpaceToken, RadiusToken, ShadowToken, ZIndexToken } from '@studentos/design-tokens';
+export type {
+  GlassTier,
+  SubjectKey,
+  AccentKey,
+  TextKey,
+  FontToken,
+  SpaceToken,
+  RadiusToken,
+  ShadowToken,
+  ZIndexToken,
+  PriorityKey,
+  WeatherKey,
+  FolderKey,
+} from '@studentos/design-tokens';
 
 // Glass Surface
 export { GlassSurface, type GlassSurfaceProps } from './GlassSurface';
+
+// Charts & derived visuals
+export {
+  MasterySparkline,
+  MiniBars,
+  WeekDotRow,
+  type MasterySparklineProps,
+  type MiniBarsProps,
+} from './Charts';
+export { SubjectIcon, type SubjectIconProps, type SubjectIconSize } from './SubjectIcon';
+export { MiniCalendar, type MiniCalendarProps } from './MiniCalendar';
+export { Toggle, type ToggleProps } from './Toggle';
 
 // Primitive Components
 export { GlassCard, type GlassCardProps } from './GlassCard';

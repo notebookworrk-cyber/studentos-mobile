@@ -10,6 +10,10 @@ import { resolveTokens } from '@studentos/design-tokens';
 import { GradientBackground } from '../components/GradientBackground';
 import { NotesProvider } from '../lib/notesStore';
 import { ProfileProvider, useProfile } from '../lib/profileStore';
+import { CalendarProvider } from '../lib/calendarStore';
+import { StudyProvider } from '../lib/studyStore';
+import { AiProvider } from '../lib/aiStore';
+import { HomeProvider } from '../lib/homeStore';
 import { tokenCache } from '../lib/tokenCache';
 
 // Clerk only authenticates when a key is configured; without one the app
@@ -58,7 +62,11 @@ const App = (
     <SafeAreaProvider>
       <ProfileProvider>
         <NotesProvider>
-          <Shell>
+          <CalendarProvider>
+            <StudyProvider>
+              <AiProvider>
+                <HomeProvider>
+                  <Shell>
             <Stack
               screenOptions={{
                 headerShown: false,
@@ -74,7 +82,11 @@ const App = (
               <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
               <Stack.Screen name="notes/editor" options={{ presentation: 'modal' }} />
             </Stack>
-          </Shell>
+                  </Shell>
+                </HomeProvider>
+              </AiProvider>
+            </StudyProvider>
+          </CalendarProvider>
         </NotesProvider>
       </ProfileProvider>
     </SafeAreaProvider>

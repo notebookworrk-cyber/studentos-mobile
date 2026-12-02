@@ -115,6 +115,9 @@ export default function SettingsScreen() {
           <View style={styles.swatches}>
             {tokens.wallpaper.presets.map((preset) => {
               const selected = preset.id === profile.wallpaperId;
+              const cool = preset.aurora[0] ?? '#6d8bff';
+              const violet = preset.aurora[1] ?? '#a06bff';
+              const warm = preset.aurora[2] ?? '#ff8f6b';
               return (
                 <Pressable
                   key={preset.id}
@@ -124,12 +127,31 @@ export default function SettingsScreen() {
                   accessibilityLabel={`${preset.name} wallpaper`}
                   style={[styles.swatch, selected && { borderColor: accentStart }]}
                 >
+                  {/* Miniature of the real backdrop: base gradient + aurora pools */}
                   <LinearGradient
                     colors={preset.stops}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={styles.swatchFill}
                   >
+                    <LinearGradient
+                      colors={[withAlphaHex(cool, 0.5), withAlphaHex(cool, 0)]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 0.8, y: 0.8 }}
+                      style={StyleSheet.absoluteFill}
+                    />
+                    <LinearGradient
+                      colors={[withAlphaHex(violet, 0.45), withAlphaHex(violet, 0)]}
+                      start={{ x: 1, y: 0.2 }}
+                      end={{ x: 0.4, y: 0.7 }}
+                      style={StyleSheet.absoluteFill}
+                    />
+                    <LinearGradient
+                      colors={[withAlphaHex(warm, 0.35), withAlphaHex(warm, 0)]}
+                      start={{ x: 0.1, y: 0.8 }}
+                      end={{ x: 0.5, y: 1 }}
+                      style={StyleSheet.absoluteFill}
+                    />
                     {selected ? (
                       <Check size={16} color={tokens.text.primary} strokeWidth={2.5} />
                     ) : null}
@@ -175,6 +197,15 @@ export default function SettingsScreen() {
       </GlassCard>
     </ScrollView>
   );
+}
+
+/** 6-digit hex -> rgba() for aurora tint previews. */
+function withAlphaHex(hex: string, alpha: number): string {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 const makeStyles = (t: Tokens) => StyleSheet.create({
@@ -228,8 +259,8 @@ const makeStyles = (t: Tokens) => StyleSheet.create({
     gap: t.space[3],
   },
   swatch: {
-    width: 72,
-    height: 48,
+    width: 76,
+    height: 52,
     borderRadius: t.radius.sm,
     borderWidth: 2,
     borderColor: 'transparent',

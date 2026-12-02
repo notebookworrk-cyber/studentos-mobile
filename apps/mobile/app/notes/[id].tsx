@@ -104,12 +104,7 @@ export default function NoteReader() {
         <Text style={styles.title}>{note.title}</Text>
 
         {note.conceptId ? (
-          <GlassChip
-            label="Linked concept"
-            subject={note.subject}
-            onPress={() => router.push(`/study/concept/${note.conceptId}`)}
-            style={styles.conceptChip}
-          />
+          <GlassChip label="Linked concept" subject={note.subject} style={styles.conceptChip} />
         ) : null}
 
         {note.body ? (

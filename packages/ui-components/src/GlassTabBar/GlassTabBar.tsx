@@ -70,6 +70,7 @@ export const GlassTabBar = ({
   const indicatorStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: indicatorX.value }],
     width: tabWidth.value,
+    opacity: tabWidth.value > 0 ? 1 : 0,
   }));
 
   const handleTabPress = (name: string, index: number, progress: SharedValue<number>): void => {
@@ -98,9 +99,27 @@ export const GlassTabBar = ({
         style={{
           flexDirection: 'row',
           paddingHorizontal: H_PADDING,
-          paddingVertical: tokens.space[2],
+          paddingTop: tokens.space[2],
+          paddingBottom: tokens.space[1],
         }}
       >
+        {/* Glow halo behind the active pill — the reference's luminous nav */}
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            {
+              position: 'absolute',
+              left: H_PADDING,
+              top: tokens.space[2] - 3,
+              bottom: tokens.space[2] - 3,
+              borderRadius: tokens.radius.pill,
+              backgroundColor: accentStart,
+              opacity: 0.35,
+              transform: [{ scaleY: 1.18 }],
+            },
+            indicatorStyle,
+          ]}
+        />
         {/* Active pill, sitting behind the tab row */}
         <Animated.View
           pointerEvents="none"
@@ -112,7 +131,6 @@ export const GlassTabBar = ({
               bottom: tokens.space[2],
               borderRadius: tokens.radius.pill,
               backgroundColor: accentStart,
-              opacity: tabWidth.value > 0 ? 1 : 0,
             },
             indicatorStyle,
           ]}
@@ -134,21 +152,21 @@ export const GlassTabBar = ({
               testID={`tab-${tab.name}`}
               style={{
                 flex: 1,
-                flexDirection: 'row',
+                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: tokens.space[2],
-                paddingVertical: tokens.space[2],
-                paddingHorizontal: tokens.space[3],
+                gap: 2,
+                paddingVertical: tokens.space[2] - 2,
+                paddingHorizontal: tokens.space[1],
                 borderRadius: tokens.radius.pill,
-                minWidth: 60,
+                minWidth: 52,
               }}
             >
-              <Icon size={24} color={color} strokeWidth={isActive ? 2.5 : 2} />
+              <Icon size={20} color={color} strokeWidth={isActive ? 2.4 : 1.9} />
               <Text
                 style={{
-                  fontSize: tokens.font.label.size,
-                  fontWeight: tokens.font.label.weight,
+                  fontSize: 9.5,
+                  fontWeight: isActive ? '600' : '500',
                   color,
                 }}
                 numberOfLines={1}
